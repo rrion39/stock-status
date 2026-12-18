@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>추천종목 현황</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f1115;color:#f2f3f5;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;padding:20px 16px 40px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:28px;margin-bottom:6px}
+.sub{color:#9aa3b2;font-size:14px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.stat{background:#1a1e27;border:1px solid #262c3a;border-radius:14px;padding:16px}
+.stat b{font-size:30px;display:block}
+.stat span{color:#9aa3b2;font-size:13px}
+.red{color:#ff6b5e}.amber{color:#ffb02e}
+h2{font-size:20px;margin:22px 0 4px}
+.h2sub{color:#9aa3b2;font-size:13px;margin-bottom:12px}
+.card{background:#1a1e27;border:1px solid #262c3a;border-radius:14px;padding:16px;margin-bottom:10px}
+.card .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.name{font-size:19px;font-weight:700}
+.badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.new{background:#ff6b5e;color:#fff}
+.up{background:rgba(255,107,94,.18);color:#ff8a7d}
+.warn{background:rgba(255,176,46,.18);color:#ffb02e}
+.ing{background:rgba(154,163,178,.18);color:#c6ccd8}
+.end{background:rgba(154,163,178,.18);color:#9aa3b2}
+.meta{color:#9aa3b2;font-size:13px;margin-top:4px}
+.prices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;font-size:13px}
+.prices div{background:#12151d;border-radius:10px;padding:9px}
+.prices span{color:#9aa3b2;display:block;font-size:12px;margin-bottom:2px}
+.note{color:#c6ccd8;font-size:14px;margin-top:10px;line-height:1.5}
+.foot{color:#7c8598;font-size:12px;margin-top:24px;line-height:1.6}
+#gate{max-width:420px;margin:12vh auto 0;text-align:center}
+#gate input{width:100%;padding:14px;font-size:17px;border-radius:12px;border:1px solid #333b4f;background:#1a1e27;color:#fff;text-align:center;margin:16px 0 10px}
+#gate button{width:100%;padding:14px;font-size:16px;font-weight:700;border:0;border-radius:12px;background:#ff6b5e;color:#fff;cursor:pointer}
+#msg{color:#ffb02e;font-size:14px;margin-top:12px;min-height:20px;line-height:1.5}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="gate">
+  <h1>추천종목 현황</h1>
+  <p class="sub">마스터키를 입력하세요. 키는 한 기기에서만 사용할 수 있어요.</p>
+  <input id="key" type="text" placeholder="마스터키 입력" autocomplete="off">
+  <button id="open">열기</button>
+  <p id="msg"></p>
+</div>
+<div class="wrap hidden" id="content">
+  <h1>추천종목 현황</h1>
+  <p class="sub">2026년 12월 18일 종가 기준</p>
+  <div class="stats">
+    <div class="stat"><b>9</b><span>추적 중인 종목</span></div>
+    <div class="stat"><b class="red">5</b><span>기준가 +5% 도달</span></div>
+    <div class="stat"><b class="amber">2</b><span>계획선 근처 주의</span></div>
+    <div class="stat"><b>4</b><span>종료된 종목</span></div>
+  </div>
+  <h2>신규 추천종목</h2>
+  <p class="h2sub">가장 최근 추천일 · 2026년 12월 17일 · 3종목</p>
+  <div id="new"></div>
+  <h2>추적현황</h2>
+  <p class="h2sub">진행 중이거나 목표에 닿은 이전 추천 종목</p>
+  <div id="track"></div>
+  <h2>종료된 종목</h2>
+  <div id="ended"></div>
+  <p class="foot">각 종목은 추천일부터 한 달만 추적해요. 이 페이지는 개인 의견 기록이며 투자 권유가 아니에요. 다만 100%는 없으니 각자 판단하세요.</p>
+</div>
+<script>
+const PICKS=[
+ {name:"ISC",code:"095340",date:"12월 17일",end:"2027.01.17",base:115400,p5:121170,p10:126940,status:"up",label:"+5% 도달",isNew:true,note:"12월 17일 +5% 도달, 후속글 게시 완료. 다음 목표는 +10% 구간."},
+ {name:"삼성전기",code:"009150",date:"12월 17일",end:"2027.01.17",base:954000,p5:1001700,p10:1049400,status:"up",label:"+5% 도달",isNew:true,note:"12월 18일 +5% 도달, 후속글 게시 완료. 다음 목표는 +10% 구간."},
+ {name:"GST",code:"083450",date:"12월 17일",end:"2027.01.17",base:46450,p5:48773,p10:51095,status:"warn",label:"주의",isNew:true,note:"12월 18일 장중 계획선 아래로 밀렸다가 종가 45,450원으로 회복. 추적 유지."},
+ {name:"SK하이닉스",code:"000660",date:"12월 14일",end:"2027.01.14",base:1165000,p5:1223250,p10:1281500,status:"up",label:"+5% 도달",note:"+5% 도달, 후속글 게시 완료. 다음 목표는 +10% 구간."},
+ {name:"코스맥스",code:"192820",date:"12월 15일",end:"2027.01.15",base:349000,p5:366450,p10:383900,status:"warn",label:"주의",note:"+5% 도달 후 12월 18일 장중 이탈, 종가 348,000원으로 계획선 유지. 추적 유지."},
+ {name:"삼성SDI",code:"006400",date:"12월 15일",end:"2027.01.15",base:484500,p5:508725,p10:532950,status:"ing",label:"진행 중",note:"아직 +5% 구간 전. 추적 중."},
+ {name:"오이솔루션",code:"138080",date:"12월 16일",end:"2027.01.16",base:26850,p5:28193,p10:29540,status:"up",label:"+5% 도달",note:"12월 18일 +5% 도달, 후속글 게시 완료. 다음 목표는 +10% 구간."},
+ {name:"쏠리드",code:"050890",date:"12월 16일",end:"2027.01.16",base:10220,p5:10731,p10:11240,status:"ing",label:"진행 중",note:"아직 +5% 구간 전. 추적 중."},
+ {name:"LG이노텍",code:"011070",date:"12월 10일",end:"2027.01.10",base:331500,p5:348075,p10:364650,status:"ing",label:"진행 중",note:"아직 +5% 구간 전. 추적 중."}
+];
+const ENDED=[
+ {name:"대한광통신",code:"010170",date:"12월 16일",base:15660,p5:16443,p10:17230,label:"손절 종료",note:"12월 18일 종가 14,800원으로 계획선 아래 마감, 추적 종료."},
+ {name:"삼성전기 (12/14 추천분)",code:"009150",date:"12월 14일",base:895000,p5:939750,p10:984500,label:"+10% 종료",note:"+10% 도달로 추적 종료."},
+ {name:"유한양행",code:"000100",date:"12월 15일",base:80700,p5:84735,p10:88770,label:"손절 종료",note:"손절로 추적 종료."},
+ {name:"현대글로비스",code:"086280",date:"12월 10일",base:null,p5:null,p10:null,label:"손절 종료",note:"손절로 추적 종료."}
+];
+const fmt=n=>n==null?"-":n.toLocaleString("ko-KR")+"원";
+function card(p){
+ return '<div class="card"><div class="top"><span class="name">'+p.name+'</span>'+(p.isNew?'<span class="badge new">신규</span>':'')+'<span class="badge '+(p.status||'end')+'">'+p.label+'</span></div>'
+ +'<div class="meta">'+p.code+' · 추천일 '+p.date+(p.end?' · 추적 종료 '+p.end:'')+'</div>'
+ +'<div class="prices"><div><span>기준가</span>'+fmt(p.base)+'</div><div><span>+5%</span>'+fmt(p.p5)+'</div><div><span>+10%</span>'+fmt(p.p10)+'</div></div>'
+ +'<p class="note">'+p.note+'</p></div>';
+}
+document.getElementById("new").innerHTML=PICKS.filter(p=>p.isNew).map(card).join("");
+document.getElementById("track").innerHTML=PICKS.filter(p=>!p.isNew).map(card).join("");
+document.getElementById("ended").innerHTML=ENDED.map(card).join("");
+const ALLOWED=["3028baccbafc61748c37c0bb5b922ad878b4fd374b59d8185d04aef1e5b16f8f","600083e17cf9ed4864a046d3586d9d785f1867dcc8b4b5b3ca6067b1b9712a3b"];
+const REGISTRY="https://script.google.com/macros/s/AKfycbytHMFeTumfoOF4YJhkqnFdgbCO_02Cvf7gMl7r5gzS2z6JJFVlvbw6axgVaW8CBjet/exec";
+const msg=document.getElementById("msg");
+function deviceId(){
+ let id=localStorage.getItem("stock_device_id");
+ if(!id){id=(crypto.randomUUID?crypto.randomUUID():"dev-"+Date.now()+"-"+Math.random().toString(16).slice(2));localStorage.setItem("stock_device_id",id);}
+ return id;
+}
+async function sha256(text){
+ const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+ return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+async function registry(action,hash){
+ const res=await fetch(REGISTRY,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:action,key_hash:hash,device:deviceId()})});
+ return await res.json();
+}
+function unlock(){
+ document.getElementById("gate").classList.add("hidden");
+ document.getElementById("content").classList.remove("hidden");
+ setTimeout(()=>location.reload(),10*60*1000);
+}
+async function tryOpen(hash,action){
+ if(!ALLOWED.includes(hash)){msg.textContent="키가 맞지 않아요. 관리자에게 문의하세요.";return;}
+ msg.textContent="확인 중이에요...";
+ try{
+  const res=await registry(action,hash);
+  if(res&&res.ok){localStorage.setItem("stock_key_hash",hash);unlock();return;}
+  localStorage.removeItem("stock_key_hash");
+  if(res&&res.reason==="blocked")msg.textContent="이 키는 관리자가 차단했어요. 관리자에게 문의하세요.";
+  else if(res&&res.reason==="moved")msg.textContent="이 키는 다른 기기에서 사용 중이에요. 한 기기에서만 볼 수 있어요.";
+  else msg.textContent="이 키는 사용할 수 없어요. 관리자에게 문의하세요.";
+ }catch(e){
+  msg.textContent="등록부 연결에 실패했어요. 인터넷을 확인하고 다시 시도하세요.";
+ }
+}
+document.getElementById("open").addEventListener("click",async()=>{
+ const raw=document.getElementById("key").value.trim().toUpperCase().replace(/[-\s]/g,"");
+ if(!raw){msg.textContent="키를 입력하세요.";return;}
+ tryOpen(await sha256(raw),"check");
+});
+document.getElementById("key").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("open").click();});
+const saved=localStorage.getItem("stock_key_hash");
+if(saved)tryOpen(saved,"verify");
+</script>
+</body>
+</html>
