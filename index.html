@@ -202,10 +202,11 @@ function specialCard(s,i){
 }
 document.getElementById("special").innerHTML=SPECIAL.map(specialCard).join("");
 function card(p,showLive){
- return '<div class="card clickable" data-code="'+p.code+'" data-name="'+p.name+'"'+(showLive&&p.base?' data-base="'+p.base+'" data-p5="'+p.p5+'" data-p10="'+p.p10+'"':'')+'><div class="top"><span class="name">'+p.name+'</span>'+(p.isNew?'<span class="badge new">신규</span>':'')+'<span class="badge '+(p.status||'end')+'">'+p.label+'</span></div>'
+ return '<div class="card clickable" data-code="'+p.code+'" data-name="'+p.name+'"'+(showLive&&p.base?' data-base="'+p.base+'" data-p5="'+p.p5+'" data-p10="'+p.p10+'" data-high="'+(p.high||'')+'"':'')+'><div class="top"><span class="name">'+p.name+'</span>'+(p.isNew?'<span class="badge new">신규</span>':'')+'<span class="badge '+(p.status||'end')+'">'+p.label+'</span></div>'
  +'<div class="meta">'+p.code+' · 추천일 '+p.date+(p.end?' · 추적 종료 '+p.end:'')+'</div>'
  +'<div class="prices"><div class="price-base"><span>기준가</span>'+fmt(p.base)+'</div><div class="price-p5"><span>+5%</span>'+fmt(p.p5)+'</div><div class="price-p10"><span>+10%</span>'+fmt(p.p10)+'</div></div>'
  +(showLive&&p.base?'<div class="live"><span>현재가 <b class="cur-price">-</b></span><span class="hit-label">시세 대기</span><span class="cur-rate">-</span></div>':'')
+ +(p.base&&p.high?'<div class="high"><span>최고점 <b class="high-price">'+fmt(p.high)+'</b> <span class="high-date">('+p.highDate+')</span></span><span class="high-rate" style="color:'+(((p.high-p.base)/p.base)>=0?'#ff6b5e':'#5b9dff')+'">'+(((p.high-p.base)/p.base*100)>=0?'+':'')+((p.high-p.base)/p.base*100).toFixed(2)+'%</span></div>':'')
  +'<p class="note">'+p.note+'</p><p class="tap-hint">눌러서 차트·관련기사 보기 ›</p></div>';
 }
 document.getElementById("new").innerHTML=PICKS.filter(p=>p.isNew).map(p=>card(p,true)).join("");
@@ -397,6 +398,9 @@ async function refreshLivePrices(){
    const rate=((cur-base)/base)*100;
    const curEl=el.querySelector(".cur-price");
    curEl.textContent=cur.toLocaleString("ko-KR")+"원";
+   const highEl=el.querySelector(".high-price"), highRateEl=el.querySelector(".high-rate"), highDateEl=el.querySelector(".high-date");
+   const prevHigh=Number(el.dataset.high)||0;
+   if(highEl&&cur>prevHigh){el.dataset.high=cur;const hr=(cur-base)/base*100;highEl.textContent=cur.toLocaleString("ko-KR")+"원";if(highRateEl){highRateEl.textContent=(hr>=0?"+":"")+hr.toFixed(2)+"%";highRateEl.style.color=hr>=0?"#ff6b5e":"#5b9dff";}if(highDateEl)highDateEl.textContent="(실시간)";}
    const rEl=el.querySelector(".cur-rate");
    rEl.textContent=(rate>=0?"+":"")+rate.toFixed(2)+"%";
    rEl.style.color=rate>0?"#ff6b5e":rate<0?"#5b9dff":"#9aa3b2";
