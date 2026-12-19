@@ -37,8 +37,26 @@ h2{font-size:20px;margin:22px 0 4px}
 #gate button{width:100%;padding:14px;font-size:16px;font-weight:700;border:0;border-radius:12px;background:#ff6b5e;color:#fff;cursor:pointer}
 #msg{color:#ffb02e;font-size:14px;margin-top:12px;min-height:20px;line-height:1.5}
 .hidden{display:none}
-.live{display:flex;justify-content:space-between;align-items:center;background:#12151d;border:1px solid #262c3a;border-radius:10px;padding:9px 12px;margin-top:8px;font-size:14px}
+.live{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#12151d;border:1px solid #262c3a;border-radius:10px;padding:9px 12px;margin-top:8px;font-size:14px;transition:background .3s,border-color .3s}
 .live .cur-rate{font-weight:700}
+.high{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#12151d;border:1px solid #262c3a;border-radius:10px;padding:9px 12px;margin-top:8px;font-size:14px}
+.high .high-rate{font-weight:800}
+.prices div{border:1px solid transparent;transition:background .3s,border-color .3s,color .3s}
+.prices .hit-base{background:rgba(255,176,46,.22);border-color:#ffb02e;color:#ffd27a}
+.prices .hit-base span{color:#ffb02e;font-weight:800}
+.prices .hit-p5{background:rgba(255,107,94,.24);border-color:#ff6b5e;color:#ffb0a6}
+.prices .hit-p5 span{color:#ff8a7d;font-weight:800}
+.prices .hit-p10{background:rgba(255,59,48,.38);border-color:#ffd60a;color:#fff;box-shadow:0 0 0 1px #ffd60a inset}
+.prices .hit-p10 span{color:#ffd60a;font-weight:800}
+.live.hit-base{border-color:#ffb02e;background:rgba(255,176,46,.12)}
+.live.hit-p5{border-color:#ff6b5e;background:rgba(255,107,94,.14)}
+.live.hit-p10{border-color:#ffd60a;background:rgba(255,59,48,.22)}
+.hit-label{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(154,163,178,.18);color:#c6ccd8;white-space:nowrap}
+.live.hit-base .hit-label{background:#ffb02e;color:#111}
+.live.hit-p5 .hit-label{background:#ff6b5e;color:#fff}
+.live.hit-p10 .hit-label{background:#ffd60a;color:#111}
+.color-legend{color:#9aa3b2;font-size:13px;margin:-6px 0 16px;line-height:1.6}
+.color-legend b{font-weight:800}
 .tech{background:#12151d;border:1px solid #262c3a;border-radius:18px;padding:18px 14px;margin-bottom:14px}
 .tech h3{font-size:20px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .tech .cnt{background:#ffb02e;color:#111;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px}
@@ -101,6 +119,7 @@ h2{font-size:20px;margin:22px 0 4px}
     <div class="stat"><b class="amber">2</b><span>계획선 근처 주의</span></div>
     <div class="stat"><b>4</b><span>종료된 종목</span></div>
   </div>
+  <p class="color-legend">현재가 도달 표시 · <b style="color:#ffb02e">기준가 도달 주황</b> · <b style="color:#ff8a7d">+5% 도달 빨강</b> · <b style="color:#ffd60a">+10% 도달 금테</b></p>
   <h2>특별관리 5가지</h2>
   <p class="h2sub">2026년 12월 18일 종가 기준 관찰 후보 · 거래대금은 20일 평균 · 종목을 누르면 차트와 관련기사가 열려요</p>
   <div id="special"></div>
@@ -133,20 +152,20 @@ h2{font-size:20px;margin:22px 0 4px}
 </div>
 <script>
 const PICKS=[
- {name:"ISC",code:"095340",date:"12월 17일",end:"2027.01.17",base:115400,p5:121170,p10:126940,status:"up",label:"+5% 도달",isNew:true,note:"12월 17일 +5% 도달, 후속글 게시 완료. 다음 목표는 +10% 구간."},
- {name:"삼성전기",code:"009150",date:"12월 17일",end:"2027.01.17",base:954000,p5:1001700,p10:1049400,status:"up",label:"+5% 도달",isNew:true,note:"12월 18일 +5% 도달, 후속글 게시 완료. 다음 목표는 +10% 구간."},
- {name:"GST",code:"083450",date:"12월 17일",end:"2027.01.17",base:46450,p5:48773,p10:51095,status:"warn",label:"주의",isNew:true,note:"12월 18일 장중 계획선 아래로 밀렸다가 종가 45,450원으로 회복. 추적 유지."},
- {name:"SK하이닉스",code:"000660",date:"12월 14일",end:"2027.01.14",base:1165000,p5:1223250,p10:1281500,status:"up",label:"+5% 도달",note:"+5% 도달, 후속글 게시 완료. 다음 목표는 +10% 구간."},
- {name:"코스맥스",code:"192820",date:"12월 15일",end:"2027.01.15",base:349000,p5:366450,p10:383900,status:"warn",label:"주의",note:"+5% 도달 후 12월 18일 장중 이탈, 종가 348,000원으로 계획선 유지. 추적 유지."},
- {name:"삼성SDI",code:"006400",date:"12월 15일",end:"2027.01.15",base:484500,p5:508725,p10:532950,status:"ing",label:"진행 중",note:"아직 +5% 구간 전. 추적 중."},
- {name:"오이솔루션",code:"138080",date:"12월 16일",end:"2027.01.16",base:26850,p5:28193,p10:29540,status:"up",label:"+5% 도달",note:"12월 18일 +5% 도달, 후속글 게시 완료. 다음 목표는 +10% 구간."},
- {name:"쏠리드",code:"050890",date:"12월 16일",end:"2027.01.16",base:10220,p5:10731,p10:11240,status:"ing",label:"진행 중",note:"아직 +5% 구간 전. 추적 중."},
- {name:"LG이노텍",code:"011070",date:"12월 10일",end:"2027.01.10",base:331500,p5:348075,p10:364650,status:"ing",label:"진행 중",note:"아직 +5% 구간 전. 추적 중."}
+ {name:"ISC",code:"095340",date:"12월 17일",end:"2027.01.17",base:115400,high:122900,highDate:"12월 18일",p5:121170,p10:126940,status:"up",label:"+5% 도달",isNew:true,note:"12월 17일 +5% 도달, 후속글 게시 완료. 다음 목표는 +10% 구간."},
+ {name:"삼성전기",code:"009150",date:"12월 17일",end:"2027.01.17",base:954000,high:1019000,highDate:"12월 18일",p5:1001700,p10:1049400,status:"up",label:"+5% 도달",isNew:true,note:"12월 18일 +5% 도달, 후속글 게시 완료. 다음 목표는 +10% 구간."},
+ {name:"GST",code:"083450",date:"12월 17일",end:"2027.01.17",base:46450,high:47500,highDate:"12월 17일",p5:48773,p10:51095,status:"warn",label:"주의",isNew:true,note:"12월 18일 장중 계획선 아래로 밀렸다가 종가 45,450원으로 회복. 추적 유지."},
+ {name:"SK하이닉스",code:"000660",date:"12월 14일",end:"2027.01.14",base:1165000,high:1267000,highDate:"12월 18일",p5:1223250,p10:1281500,status:"up",label:"+5% 도달",note:"+5% 도달, 후속글 게시 완료. 다음 목표는 +10% 구간."},
+ {name:"코스맥스",code:"192820",date:"12월 15일",end:"2027.01.15",base:349000,high:368000,highDate:"12월 16일",p5:366450,p10:383900,status:"warn",label:"주의",note:"+5% 도달 후 12월 18일 장중 이탈, 종가 348,000원으로 계획선 유지. 추적 유지."},
+ {name:"삼성SDI",code:"006400",date:"12월 15일",end:"2027.01.15",base:484500,high:490000,highDate:"12월 17일",p5:508725,p10:532950,status:"ing",label:"진행 중",note:"아직 +5% 구간 전. 추적 중."},
+ {name:"오이솔루션",code:"138080",date:"12월 16일",end:"2027.01.16",base:26850,high:28300,highDate:"12월 18일",p5:28193,p10:29540,status:"up",label:"+5% 도달",note:"12월 18일 +5% 도달, 후속글 게시 완료. 다음 목표는 +10% 구간."},
+ {name:"쏠리드",code:"050890",date:"12월 16일",end:"2027.01.16",base:10220,high:10560,highDate:"12월 18일",p5:10731,p10:11240,status:"ing",label:"진행 중",note:"아직 +5% 구간 전. 추적 중."},
+ {name:"LG이노텍",code:"011070",date:"12월 10일",end:"2027.01.10",base:331500,high:330500,highDate:"12월 18일",p5:348075,p10:364650,status:"ing",label:"진행 중",note:"아직 +5% 구간 전. 추적 중."}
 ];
 const ENDED=[
- {name:"대한광통신",code:"010170",date:"12월 16일",base:15660,p5:16443,p10:17230,label:"손절 종료",note:"12월 18일 종가 14,800원으로 계획선 아래 마감, 추적 종료."},
- {name:"삼성전기 (12/14 추천분)",code:"009150",date:"12월 14일",base:895000,p5:939750,p10:984500,label:"+10% 종료",note:"+10% 도달로 추적 종료."},
- {name:"유한양행",code:"000100",date:"12월 15일",base:80700,p5:84735,p10:88770,label:"손절 종료",note:"손절로 추적 종료."},
+ {name:"대한광통신",code:"010170",date:"12월 16일",base:15660,high:15590,highDate:"12월 17일",p5:16443,p10:17230,label:"손절 종료",note:"12월 18일 종가 14,800원으로 계획선 아래 마감, 추적 종료."},
+ {name:"삼성전기 (12/14 추천분)",code:"009150",date:"12월 14일",base:895000,high:1019000,highDate:"12월 18일",p5:939750,p10:984500,label:"+10% 종료",note:"+10% 도달로 추적 종료."},
+ {name:"유한양행",code:"000100",date:"12월 15일",base:80700,high:80800,highDate:"12월 15일",p5:84735,p10:88770,label:"손절 종료",note:"손절로 추적 종료."},
  {name:"현대글로비스",code:"086280",date:"12월 10일",base:null,p5:null,p10:null,label:"손절 종료",note:"손절로 추적 종료."}
 ];
 const SPECIAL=[
@@ -183,10 +202,10 @@ function specialCard(s,i){
 }
 document.getElementById("special").innerHTML=SPECIAL.map(specialCard).join("");
 function card(p,showLive){
- return '<div class="card clickable" data-code="'+p.code+'" data-name="'+p.name+'"'+(showLive&&p.base?' data-base="'+p.base+'"':'')+'><div class="top"><span class="name">'+p.name+'</span>'+(p.isNew?'<span class="badge new">신규</span>':'')+'<span class="badge '+(p.status||'end')+'">'+p.label+'</span></div>'
+ return '<div class="card clickable" data-code="'+p.code+'" data-name="'+p.name+'"'+(showLive&&p.base?' data-base="'+p.base+'" data-p5="'+p.p5+'" data-p10="'+p.p10+'"':'')+'><div class="top"><span class="name">'+p.name+'</span>'+(p.isNew?'<span class="badge new">신규</span>':'')+'<span class="badge '+(p.status||'end')+'">'+p.label+'</span></div>'
  +'<div class="meta">'+p.code+' · 추천일 '+p.date+(p.end?' · 추적 종료 '+p.end:'')+'</div>'
- +'<div class="prices"><div><span>기준가</span>'+fmt(p.base)+'</div><div><span>+5%</span>'+fmt(p.p5)+'</div><div><span>+10%</span>'+fmt(p.p10)+'</div></div>'
- +(showLive&&p.base?'<div class="live"><span>현재가 <b class="cur-price">-</b></span><span class="cur-rate">-</span></div>':'')
+ +'<div class="prices"><div class="price-base"><span>기준가</span>'+fmt(p.base)+'</div><div class="price-p5"><span>+5%</span>'+fmt(p.p5)+'</div><div class="price-p10"><span>+10%</span>'+fmt(p.p10)+'</div></div>'
+ +(showLive&&p.base?'<div class="live"><span>현재가 <b class="cur-price">-</b></span><span class="hit-label">시세 대기</span><span class="cur-rate">-</span></div>':'')
  +'<p class="note">'+p.note+'</p><p class="tap-hint">눌러서 차트·관련기사 보기 ›</p></div>';
 }
 document.getElementById("new").innerHTML=PICKS.filter(p=>p.isNew).map(p=>card(p,true)).join("");
@@ -373,11 +392,30 @@ async function refreshLivePrices(){
   document.querySelectorAll(".card[data-code]").forEach(el=>{
    const cur=prices[el.dataset.code]; const base=Number(el.dataset.base);
    if(!cur||!base) return;
+   const p5=Number(el.dataset.p5)||base*1.05;
+   const p10=Number(el.dataset.p10)||base*1.10;
    const rate=((cur-base)/base)*100;
-   el.querySelector(".cur-price").textContent=cur.toLocaleString("ko-KR")+"원";
+   const curEl=el.querySelector(".cur-price");
+   curEl.textContent=cur.toLocaleString("ko-KR")+"원";
    const rEl=el.querySelector(".cur-rate");
    rEl.textContent=(rate>=0?"+":"")+rate.toFixed(2)+"%";
    rEl.style.color=rate>0?"#ff6b5e":rate<0?"#5b9dff":"#9aa3b2";
+   const level=cur>=p10?3:cur>=p5?2:cur>=base?1:0;
+   const baseBox=el.querySelector(".price-base");
+   const p5Box=el.querySelector(".price-p5");
+   const p10Box=el.querySelector(".price-p10");
+   if(baseBox)baseBox.classList.toggle("hit-base",level>=1);
+   if(p5Box)p5Box.classList.toggle("hit-p5",level>=2);
+   if(p10Box)p10Box.classList.toggle("hit-p10",level>=3);
+   const live=el.querySelector(".live");
+   if(live){
+    live.classList.toggle("hit-base",level===1);
+    live.classList.toggle("hit-p5",level===2);
+    live.classList.toggle("hit-p10",level===3);
+    const label=live.querySelector(".hit-label");
+    if(label)label.textContent=level===3?"+10% 도달":level===2?"+5% 도달":level===1?"기준가 도달":"기준가 아래";
+    curEl.style.color=level===3?"#ffd60a":level===2?"#ff8a7d":level===1?"#ffb02e":rate<0?"#5b9dff":"";
+   }
   });
  }catch(e){}
 }
