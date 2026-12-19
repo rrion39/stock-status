@@ -80,6 +80,13 @@ h2{font-size:20px;margin:22px 0 4px}
 .szones .stop b{color:#5b9dff}
 .szones .target b{color:#ff6b5e}
 .szones .noadd b{color:#ffb02e}
+.szones .sell b{color:#ff8a7d}
+.szones .rest b{color:#ffd60a}
+.sellplan{display:grid;gap:6px;margin-top:8px}
+.sellplan div{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#12151d;border:1px solid #2b3346;border-radius:9px;padding:7px 9px;font-size:12.5px;line-height:1.35}
+.sellplan span{color:#9aa3b2;white-space:nowrap}
+.sellplan b{color:#ff8a7d;text-align:right}
+.sellplan .rest b{color:#ffd60a}
 .pos{color:#ff6b5e}.neg{color:#5b9dff}
 .clickable{cursor:pointer}
 .clickable:active{border-color:#ffb02e}
@@ -129,7 +136,7 @@ h2{font-size:20px;margin:22px 0 4px}
   </div>
   <p class="color-legend">현재가 도달 표시 · <b style="color:#ffb02e">기준가 도달 주황</b> · <b style="color:#ff8a7d">+5% 도달 빨강</b> · <b style="color:#ffd60a">+10% 도달 금테</b></p>
   <h2>특별관리 5가지</h2>
-  <p class="h2sub">2026년 12월 18일 종가 기준 관찰 후보 · 거래대금은 20일 평균 · 매수·손절·목표는 한 가격이 아닌 구간으로 표시해요 · 종목을 누르면 차트와 관련기사가 열려요</p>
+  <p class="h2sub">2026년 12월 18일 종가 기준 관찰 후보 · 거래대금은 20일 평균 · 매수·손절·목표와 1차·2차 매도, 나머지 자율 구간을 표시해요 · 종목을 누르면 차트와 관련기사가 열려요</p>
   <div id="special"></div>
   <h2>신규 추천종목</h2>
   <p class="h2sub">가장 최근 추천일 · 2026년 12월 17일 · 3종목</p>
@@ -216,6 +223,9 @@ function specialPlan(p){
   +add
   +'<div class="stop"><span>손절 구간</span><b>'+zoneText(p.price,-8.0,-7.0)+' (-8.0%~-7.0%)</b></div>'
   +'<div class="target"><span>최대 목표 구간</span><b>'+zoneText(p.price,12.0,15.0)+' (+12.0%~+15.0%)</b></div>'
+  +'<div class="sell"><span>1차 매도 30%</span><b>'+zoneText(p.price,5.0,7.0)+' (+5.0%~+7.0%)</b></div>'
+  +'<div class="sell"><span>2차 매도 30%</span><b>'+zoneText(p.price,10.0,12.0)+' (+10.0%~+12.0%)</b></div>'
+  +'<div class="rest"><span>나머지 40%</span><b>자율 · 최대 목표 구간 참고</b></div>'
   +'</div>';
 }
 function specialCard(s,i){
@@ -223,12 +233,21 @@ function specialCard(s,i){
  return '<div class="tech"><h3>'+(i+1)+'. '+s.tech+' <span class="cnt'+(s.items.length?'':' none-cnt')+'">'+(s.items.length?s.items.length+'종목':'해당 없음')+'</span></h3>'+rows+'</div>';
 }
 document.getElementById("special").innerHTML=SPECIAL.map(specialCard).join("");
+function sellPlan(p){
+ if(!p.base||!p.p5||!p.p10)return '';
+ return '<div class="sellplan">'
+  +'<div><span>1차 매도 30%</span><b>+5% 도달 시 · '+fmt(p.p5)+'</b></div>'
+  +'<div><span>2차 매도 30%</span><b>+10% 도달 시 · '+fmt(p.p10)+'</b></div>'
+  +'<div class="rest"><span>나머지 40%</span><b>자율 · 각자 계획해서 추적</b></div>'
+  +'</div>';
+}
 function card(p,showLive){
  return '<div class="card clickable" data-code="'+p.code+'" data-name="'+p.name+'"'+(showLive&&p.base?' data-base="'+p.base+'" data-p5="'+p.p5+'" data-p10="'+p.p10+'" data-high="'+(p.high||'')+'"':'')+'><div class="top"><span class="name">'+p.name+'</span>'+(p.isNew?'<span class="badge new">신규</span>':'')+'<span class="badge '+(p.status||'end')+'">'+p.label+'</span></div>'
  +'<div class="meta">'+p.code+' · 추천일 '+p.date+(p.end?' · 추적 종료 '+p.end:'')+'</div>'
  +'<div class="prices"><div class="price-base"><span>기준가</span>'+fmt(p.base)+'</div><div class="price-p5"><span>+5%</span>'+fmt(p.p5)+'</div><div class="price-p10"><span>+10%</span>'+fmt(p.p10)+'</div></div>'
  +(showLive&&p.base?'<div class="live"><span>현재가 <b class="cur-price">-</b></span><span class="hit-label">시세 대기</span><span class="cur-rate">-</span></div>':'')
  +(p.base&&p.high?'<div class="high"><span>최고점 <b class="high-price">'+fmt(p.high)+'</b> <span class="high-date">('+p.highDate+')</span></span><span class="high-rate" style="color:'+(((p.high-p.base)/p.base)>=0?'#ff6b5e':'#5b9dff')+'">'+(((p.high-p.base)/p.base*100)>=0?'+':'')+((p.high-p.base)/p.base*100).toFixed(2)+'%</span></div>':'')
+ +(showLive?sellPlan(p):'')
  +'<p class="note">'+p.note+'</p><p class="tap-hint">눌러서 차트·관련기사 보기 ›</p></div>';
 }
 document.getElementById("new").innerHTML=PICKS.filter(p=>p.isNew).map(p=>card(p,true)).join("");
