@@ -101,9 +101,48 @@ document.getElementById("ended").innerHTML=ENDED.map(p=>card(p,false)).join("");
 const ALLOWED=["3028baccbafc61748c37c0bb5b922ad878b4fd374b59d8185d04aef1e5b16f8f","600083e17cf9ed4864a046d3586d9d785f1867dcc8b4b5b3ca6067b1b9712a3b"];
 const REGISTRY="https://script.google.com/macros/s/AKfycbytHMFeTumfoOF4YJhkqnFdgbCO_02Cvf7gMl7r5gzS2z6JJFVlvbw6axgVaW8CBjet/exec";
 const msg=document.getElementById("msg");
+// 키 해시·기기 ID를 localStorage와 쿠키 양쪽에 저장한다.
+// 삼성 인터넷이 한쪽 저장공간을 지우거나 홈화면 바로가기와 탭의 저장공간이 갈려도 다른 쪽에서 복구된다.
+const COOKIE_MAX_AGE=60*60*24*365;
+function setCookie(name,value){
+ try{document.cookie=name+"="+encodeURIComponent(value)+"; Max-Age="+COOKIE_MAX_AGE+"; Path=/; SameSite=Lax; Secure";}catch(e){}
+}
+function getCookie(name){
+ try{
+  const prefix=name+"=";
+  for(const part of document.cookie.split(";")){
+   const c=part.trim();
+   if(c.startsWith(prefix))return decodeURIComponent(c.slice(prefix.length));
+  }
+ }catch(e){}
+ return null;
+}
+function clearCookie(name){
+ try{document.cookie=name+"=; Max-Age=0; Path=/; SameSite=Lax; Secure";}catch(e){}
+}
+function storeGet(name){
+ let value=null;
+ try{value=localStorage.getItem(name);}catch(e){}
+ if(value){
+  if(getCookie(name)!==value)setCookie(name,value);
+  return value;
+ }
+ value=getCookie(name);
+ if(value){try{localStorage.setItem(name,value);}catch(e){}}
+ return value;
+}
+function storeSet(name,value){
+ try{localStorage.setItem(name,value);}catch(e){}
+ setCookie(name,value);
+}
+function storeRemove(name){
+ try{localStorage.removeItem(name);}catch(e){}
+ clearCookie(name);
+}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 function deviceId(){
- let id=localStorage.getItem("stock_device_id");
- if(!id){id=(crypto.randomUUID?crypto.randomUUID():"dev-"+Date.now()+"-"+Math.random().toString(16).slice(2));localStorage.setItem("stock_device_id",id);}
+ let id=storeGet("stock_device_id");
+ if(!id){id=(crypto.randomUUID?crypto.randomUUID():"dev-"+Date.now()+"-"+Math.random().toString(16).slice(2));storeSet("stock_device_id",id);}
  return id;
 }
 async function sha256(text){
@@ -141,18 +180,26 @@ function unlock(){
  refreshLivePrices();
  setInterval(refreshLivePrices,30000);
 }
+let verifyRetried=false;
 async function tryOpen(hash,action){
- if(!ALLOWED.includes(hash)){msg.textContent="키가 맞지 않아요. 관리자에게 문의하세요.";return;}
+ if(!ALLOWED.includes(hash)){storeRemove("stock_key_hash");msg.textContent="키가 맞지 않아요. 관리자에게 문의하세요.";return;}
  msg.textContent="확인 중이에요...";
  try{
   const res=await registry(action,hash);
-  if(res&&res.ok){localStorage.setItem("stock_key_hash",hash);unlock();return;}
-  localStorage.removeItem("stock_key_hash");
-  if(res&&res.reason==="blocked")msg.textContent="이 키는 관리자가 차단했어요. 관리자에게 문의하세요.";
-  else if(res&&res.reason==="moved")msg.textContent="이 키는 다른 기기에서 사용 중이에요. 한 기기에서만 볼 수 있어요.";
-  else msg.textContent="이 키는 사용할 수 없어요. 관리자에게 문의하세요.";
+  if(res&&res.ok){storeSet("stock_key_hash",hash);storeSet("stock_device_id",deviceId());unlock();return;}
+  // 확정 거절(blocked/moved)일 때만 저장된 키를 지운다. 그 외 응답은 일시 실패로 보고 키를 유지한다.
+  if(res&&res.reason==="blocked"){storeRemove("stock_key_hash");msg.textContent="이 키는 관리자가 차단했어요. 관리자에게 문의하세요.";}
+  else if(res&&res.reason==="moved"){storeRemove("stock_key_hash");msg.textContent="이 키는 다른 기기에서 사용 중이에요. 한 기기에서만 볼 수 있어요. 이 기기에서 쓰려면 키를 다시 입력하세요.";}
+  else msg.textContent="키 확인이 잠시 안 됐어요. 저장된 키는 그대로 두었으니 새로고침해 주세요.";
  }catch(e){
-  msg.textContent="등록부 연결에 실패했어요. 인터넷을 확인하고 다시 시도하세요.";
+  // 네트워크 오류로는 저장된 키를 지우지 않는다. 자동 확인이면 한 번만 다시 시도한다.
+  if(action==="verify"&&!verifyRetried){
+   verifyRetried=true;
+   msg.textContent="등록부 연결을 다시 시도하고 있어요...";
+   setTimeout(()=>tryOpen(hash,action),3000);
+   return;
+  }
+  msg.textContent="등록부 연결에 실패했어요. 저장된 키는 그대로 두었으니 인터넷을 확인하고 새로고침해 주세요.";
  }
 }
 document.getElementById("open").addEventListener("click",async()=>{
@@ -161,7 +208,8 @@ document.getElementById("open").addEventListener("click",async()=>{
  tryOpen(await sha256(raw),"check");
 });
 document.getElementById("key").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("open").click();});
-const saved=localStorage.getItem("stock_key_hash");
+const saved=storeGet("stock_key_hash");
+deviceId();
 if(saved)tryOpen(saved,"verify");
 </script>
 </body>
