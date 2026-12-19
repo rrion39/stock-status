@@ -39,6 +39,16 @@ h2{font-size:20px;margin:22px 0 4px}
 .hidden{display:none}
 .live{display:flex;justify-content:space-between;align-items:center;background:#12151d;border:1px solid #262c3a;border-radius:10px;padding:9px 12px;margin-top:8px;font-size:14px}
 .live .cur-rate{font-weight:700}
+.tech{background:#1a1e27;border:1px solid #262c3a;border-radius:14px;padding:16px;margin-bottom:10px}
+.tech h3{font-size:17px;margin-bottom:8px}
+.tech .none{color:#9aa3b2;font-size:14px}
+.srow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #262c3a;font-size:14px}
+.srow:first-of-type{border-top:0}
+.srow .sname{font-weight:700}
+.srow .smeta{color:#9aa3b2;font-size:12px;margin-top:2px}
+.srow .sright{text-align:right;white-space:nowrap}
+.srow .sval{color:#c6ccd8;font-size:13px;margin-top:2px}
+.pos{color:#ff6b5e}.neg{color:#5b9dff}
 </style>
 </head>
 <body>
@@ -59,6 +69,9 @@ h2{font-size:20px;margin:22px 0 4px}
     <div class="stat"><b class="amber">2</b><span>계획선 근처 주의</span></div>
     <div class="stat"><b>4</b><span>종료된 종목</span></div>
   </div>
+  <h2>특별관리 5가지</h2>
+  <p class="h2sub">2026년 12월 18일 종가 기준 관찰 후보 · 거래대금은 20일 평균</p>
+  <div id="special"></div>
   <h2>신규 추천종목</h2>
   <p class="h2sub">가장 최근 추천일 · 2026년 12월 17일 · 3종목</p>
   <div id="new"></div>
@@ -87,7 +100,39 @@ const ENDED=[
  {name:"유한양행",code:"000100",date:"12월 15일",base:80700,p5:84735,p10:88770,label:"손절 종료",note:"손절로 추적 종료."},
  {name:"현대글로비스",code:"086280",date:"12월 10일",base:null,p5:null,p10:null,label:"손절 종료",note:"손절로 추적 종료."}
 ];
+const SPECIAL=[
+ {tech:"매물대 두드림",items:[]},
+ {tech:"눌림 상승 돌파",items:[
+  {name:"엑스페릭스",code:"317770",price:1940,rate:7.36,value:4.23},
+  {name:"신풍",code:"002870",price:979,rate:4.37,value:0.62},
+  {name:"셀비온",code:"308430",price:13440,rate:5.66,value:4.52}
+ ]},
+ {tech:"눌림 오칠존",items:[
+  {name:"키움증권",code:"039490",price:240500,rate:1.48,value:391.52},
+  {name:"비츠로테크",code:"042370",price:9470,rate:2.93,value:85.15},
+  {name:"에임드바이오",code:"0009K0",price:18070,rate:4.63,value:75.93},
+  {name:"큐에스아이",code:"066310",price:8660,rate:5.87,value:24.70},
+  {name:"모비릭스",code:"348030",price:4000,rate:0.63,value:1.51},
+  {name:"CJ ENM",code:"035760",price:43300,rate:2.36,value:59.59},
+  {name:"이수앱지스",code:"086890",price:3180,rate:2.25,value:6.67},
+  {name:"한국비티비",code:"219750",price:2070,rate:2.73,value:0.21}
+ ]},
+ {tech:"후발 순환주",items:[
+  {name:"LG이노텍",code:"011070",price:321000,rate:-1.68,value:571.42},
+  {name:"로보티즈",code:"108490",price:269000,rate:-1.65,value:1004.30},
+  {name:"아톤",code:"158430",price:8020,rate:3.75,value:684.58},
+  {name:"케이사인",code:"192250",price:12400,rate:1.81,value:61.66},
+  {name:"두산로보틱스",code:"454910",price:56200,rate:-1.06,value:264.53}
+ ]},
+ {tech:"상한가→7할존",items:[]}
+];
 const fmt=n=>n==null?"-":n.toLocaleString("ko-KR")+"원";
+const fmtValue=v=>v>=100?Math.round(v).toLocaleString("ko-KR")+"억원":v.toFixed(2)+"억원";
+function specialCard(s){
+ const rows=s.items.length?s.items.map(p=>'<div class="srow"><div><div class="sname">'+p.name+'</div><div class="smeta">'+p.code+'</div></div><div class="sright"><div>'+fmt(p.price)+' <span class="'+(p.rate>=0?'pos':'neg')+'">'+(p.rate>=0?'+':'')+p.rate.toFixed(2)+'%</span></div><div class="sval">거래대금 '+fmtValue(p.value)+'</div></div></div>').join(""):'<p class="none">해당 종목 없음</p>';
+ return '<div class="tech"><h3>'+s.tech+' <span class="badge ing">'+s.items.length+'종목</span></h3>'+rows+'</div>';
+}
+document.getElementById("special").innerHTML=SPECIAL.map(specialCard).join("");
 function card(p,showLive){
  return '<div class="card"'+(showLive&&p.base?' data-code="'+p.code+'" data-base="'+p.base+'"':'')+'><div class="top"><span class="name">'+p.name+'</span>'+(p.isNew?'<span class="badge new">신규</span>':'')+'<span class="badge '+(p.status||'end')+'">'+p.label+'</span></div>'
  +'<div class="meta">'+p.code+' · 추천일 '+p.date+(p.end?' · 추적 종료 '+p.end:'')+'</div>'
