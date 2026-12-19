@@ -37,6 +37,8 @@ h2{font-size:20px;margin:22px 0 4px}
 #gate button{width:100%;padding:14px;font-size:16px;font-weight:700;border:0;border-radius:12px;background:#ff6b5e;color:#fff;cursor:pointer}
 #msg{color:#ffb02e;font-size:14px;margin-top:12px;min-height:20px;line-height:1.5}
 .hidden{display:none}
+.live{display:flex;justify-content:space-between;align-items:center;background:#12151d;border:1px solid #262c3a;border-radius:10px;padding:9px 12px;margin-top:8px;font-size:14px}
+.live .cur-rate{font-weight:700}
 </style>
 </head>
 <body>
@@ -50,6 +52,7 @@ h2{font-size:20px;margin:22px 0 4px}
 <div class="wrap hidden" id="content">
   <h1>추천종목 현황</h1>
   <p class="sub">2026년 12월 18일 종가 기준</p>
+  <p class="sub" id="live-status" style="margin-top:-12px">실시간 시세 확인 중...</p>
   <div class="stats">
     <div class="stat"><b>9</b><span>추적 중인 종목</span></div>
     <div class="stat"><b class="red">5</b><span>기준가 +5% 도달</span></div>
@@ -85,15 +88,16 @@ const ENDED=[
  {name:"현대글로비스",code:"086280",date:"12월 10일",base:null,p5:null,p10:null,label:"손절 종료",note:"손절로 추적 종료."}
 ];
 const fmt=n=>n==null?"-":n.toLocaleString("ko-KR")+"원";
-function card(p){
- return '<div class="card"><div class="top"><span class="name">'+p.name+'</span>'+(p.isNew?'<span class="badge new">신규</span>':'')+'<span class="badge '+(p.status||'end')+'">'+p.label+'</span></div>'
+function card(p,showLive){
+ return '<div class="card"'+(showLive&&p.base?' data-code="'+p.code+'" data-base="'+p.base+'"':'')+'><div class="top"><span class="name">'+p.name+'</span>'+(p.isNew?'<span class="badge new">신규</span>':'')+'<span class="badge '+(p.status||'end')+'">'+p.label+'</span></div>'
  +'<div class="meta">'+p.code+' · 추천일 '+p.date+(p.end?' · 추적 종료 '+p.end:'')+'</div>'
  +'<div class="prices"><div><span>기준가</span>'+fmt(p.base)+'</div><div><span>+5%</span>'+fmt(p.p5)+'</div><div><span>+10%</span>'+fmt(p.p10)+'</div></div>'
+ +(showLive&&p.base?'<div class="live"><span>현재가 <b class="cur-price">-</b></span><span class="cur-rate">-</span></div>':'')
  +'<p class="note">'+p.note+'</p></div>';
 }
-document.getElementById("new").innerHTML=PICKS.filter(p=>p.isNew).map(card).join("");
-document.getElementById("track").innerHTML=PICKS.filter(p=>!p.isNew).map(card).join("");
-document.getElementById("ended").innerHTML=ENDED.map(card).join("");
+document.getElementById("new").innerHTML=PICKS.filter(p=>p.isNew).map(p=>card(p,true)).join("");
+document.getElementById("track").innerHTML=PICKS.filter(p=>!p.isNew).map(p=>card(p,true)).join("");
+document.getElementById("ended").innerHTML=ENDED.map(p=>card(p,false)).join("");
 const ALLOWED=["3028baccbafc61748c37c0bb5b922ad878b4fd374b59d8185d04aef1e5b16f8f","600083e17cf9ed4864a046d3586d9d785f1867dcc8b4b5b3ca6067b1b9712a3b"];
 const REGISTRY="https://script.google.com/macros/s/AKfycbytHMFeTumfoOF4YJhkqnFdgbCO_02Cvf7gMl7r5gzS2z6JJFVlvbw6axgVaW8CBjet/exec";
 const msg=document.getElementById("msg");
@@ -110,10 +114,32 @@ async function registry(action,hash){
  const res=await fetch(REGISTRY,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:action,key_hash:hash,device:deviceId()})});
  return await res.json();
 }
+const PRICE_API="https://stock-prices.rrion39.workers.dev/prices";
+async function refreshLivePrices(){
+ try{
+  const res=await fetch(PRICE_API,{cache:"no-store"});
+  if(!res.ok) return;
+  const data=await res.json();
+  const updated_at=data.updated_at, prices=data.prices||{};
+  const ageMs=updated_at?Date.now()-new Date(updated_at).getTime():Infinity;
+  const st=document.getElementById("live-status");
+  if(st) st.textContent=ageMs>180000?"장 마감 또는 PC 수신 대기":"실시간 시세 · "+new Date(updated_at).toLocaleTimeString("ko-KR");
+  document.querySelectorAll(".card[data-code]").forEach(el=>{
+   const cur=prices[el.dataset.code]; const base=Number(el.dataset.base);
+   if(!cur||!base) return;
+   const rate=((cur-base)/base)*100;
+   el.querySelector(".cur-price").textContent=cur.toLocaleString("ko-KR")+"원";
+   const rEl=el.querySelector(".cur-rate");
+   rEl.textContent=(rate>=0?"+":"")+rate.toFixed(2)+"%";
+   rEl.style.color=rate>0?"#ff6b5e":rate<0?"#5b9dff":"#9aa3b2";
+  });
+ }catch(e){}
+}
 function unlock(){
  document.getElementById("gate").classList.add("hidden");
  document.getElementById("content").classList.remove("hidden");
- setTimeout(()=>location.reload(),10*60*1000);
+ refreshLivePrices();
+ setInterval(refreshLivePrices,30000);
 }
 async function tryOpen(hash,action){
  if(!ALLOWED.includes(hash)){msg.textContent="키가 맞지 않아요. 관리자에게 문의하세요.";return;}
