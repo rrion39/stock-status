@@ -72,11 +72,14 @@ h2{font-size:20px;margin:22px 0 4px}
 .srow .sprice{font-size:19px;font-weight:800}
 .srow .srate{font-size:16px;font-weight:800;margin-top:6px}
 .srow .sval{color:#9aa3b2;font-size:12px;margin-top:6px}
-.splan{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.splan span{background:#12151d;border:1px solid #2b3346;border-radius:10px;padding:7px 10px;font-size:13px;color:#9aa3b2}
-.splan b{color:#e8ecf4;margin-left:4px}
-.splan .stop b{color:#5b9dff}
-.splan .target b{color:#ff6b5e}
+.srow>div:first-child{flex:1;min-width:0}
+.szones{display:grid;gap:6px;margin-top:10px}
+.szones div{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#12151d;border:1px solid #2b3346;border-radius:9px;padding:7px 9px;font-size:12.5px;line-height:1.35}
+.szones span{color:#9aa3b2;white-space:nowrap}
+.szones b{color:#e8ecf4;text-align:right}
+.szones .stop b{color:#5b9dff}
+.szones .target b{color:#ff6b5e}
+.szones .noadd b{color:#ffb02e}
 .pos{color:#ff6b5e}.neg{color:#5b9dff}
 .clickable{cursor:pointer}
 .clickable:active{border-color:#ffb02e}
@@ -126,7 +129,7 @@ h2{font-size:20px;margin:22px 0 4px}
   </div>
   <p class="color-legend">현재가 도달 표시 · <b style="color:#ffb02e">기준가 도달 주황</b> · <b style="color:#ff8a7d">+5% 도달 빨강</b> · <b style="color:#ffd60a">+10% 도달 금테</b></p>
   <h2>특별관리 5가지</h2>
-  <p class="h2sub">2026년 12월 18일 종가 기준 관찰 후보 · 거래대금은 20일 평균 · 종목을 누르면 차트와 관련기사가 열려요</p>
+  <p class="h2sub">2026년 12월 18일 종가 기준 관찰 후보 · 거래대금은 20일 평균 · 매수·손절·목표는 한 가격이 아닌 구간으로 표시해요 · 종목을 누르면 차트와 관련기사가 열려요</p>
   <div id="special"></div>
   <h2>신규 추천종목</h2>
   <p class="h2sub">가장 최근 추천일 · 2026년 12월 17일 · 3종목</p>
@@ -201,8 +204,22 @@ const SPECIAL=[
 ];
 const fmt=n=>n==null?"-":n.toLocaleString("ko-KR")+"원";
 const fmtValue=v=>v>=100?Math.round(v).toLocaleString("ko-KR")+"억원":v.toFixed(2)+"억원";
+const zoneText=(price,lo,hi)=>fmt(Math.round(price*(1+lo/100)))+"~"+fmt(Math.round(price*(1+hi/100)));
+const canAddBuy=p=>p.value>=50;
+function specialPlan(p){
+ const add=canAddBuy(p)
+  ?'<div><span>2차 매수존</span><b>'+zoneText(p.price,-4.5,-3.0)+' (-4.5%~-3.0%)</b></div>'
+   +'<div><span>3차 매수존</span><b>'+zoneText(p.price,-6.5,-5.0)+' (-6.5%~-5.0%)</b></div>'
+  :'<div class="noadd"><span>추가매수</span><b>없음 · 1차만</b></div>';
+ return '<div class="szones">'
+  +'<div><span>1차 매수존</span><b>'+zoneText(p.price,-2.0,1.0)+' (-2.0%~+1.0%)</b></div>'
+  +add
+  +'<div class="stop"><span>손절 구간</span><b>'+zoneText(p.price,-8.0,-7.0)+' (-8.0%~-7.0%)</b></div>'
+  +'<div class="target"><span>최대 목표 구간</span><b>'+zoneText(p.price,12.0,15.0)+' (+12.0%~+15.0%)</b></div>'
+  +'</div>';
+}
 function specialCard(s,i){
- const rows=s.items.length?s.items.map(p=>'<div class="srow clickable" data-code="'+p.code+'" data-name="'+p.name+'"><div><div><span class="sname">'+p.name+'</span><span class="scode">'+p.code+'</span></div><div class="stheme">'+p.theme+'</div><div class="sdesc">'+p.desc+'</div><div class="splan"><span>매수<b>'+fmt(p.price)+'</b></span><span class="stop">손절<b>'+fmt(Math.round(p.price*0.93))+'</b></span><span class="target">최대 목표<b>'+fmt(Math.round(p.price*1.15))+'</b></span></div></div><div class="sright"><div class="sprice">'+fmt(p.price)+'</div><div class="srate '+(p.rate>=0?'pos':'neg')+'">'+(p.rate>=0?'+':'')+p.rate.toFixed(2)+'%</div><div class="sval">거래대금 '+fmtValue(p.value)+'</div></div></div>').join(""):'<p class="none">해당 종목 없음 (0개)</p>';
+ const rows=s.items.length?s.items.map(p=>'<div class="srow clickable" data-code="'+p.code+'" data-name="'+p.name+'"><div><div><span class="sname">'+p.name+'</span><span class="scode">'+p.code+'</span></div><div class="stheme">'+p.theme+'</div><div class="sdesc">'+p.desc+'</div>'+specialPlan(p)+'</div><div class="sright"><div class="sprice">'+fmt(p.price)+'</div><div class="srate '+(p.rate>=0?'pos':'neg')+'">'+(p.rate>=0?'+':'')+p.rate.toFixed(2)+'%</div><div class="sval">거래대금 '+fmtValue(p.value)+'</div></div></div>').join(""):'<p class="none">해당 종목 없음 (0개)</p>';
  return '<div class="tech"><h3>'+(i+1)+'. '+s.tech+' <span class="cnt'+(s.items.length?'':' none-cnt')+'">'+(s.items.length?s.items.length+'종목':'해당 없음')+'</span></h3>'+rows+'</div>';
 }
 document.getElementById("special").innerHTML=SPECIAL.map(specialCard).join("");
