@@ -39,17 +39,21 @@ h2{font-size:20px;margin:22px 0 4px}
 .hidden{display:none}
 .live{display:flex;justify-content:space-between;align-items:center;background:#12151d;border:1px solid #262c3a;border-radius:10px;padding:9px 12px;margin-top:8px;font-size:14px}
 .live .cur-rate{font-weight:700}
-.tech{background:#1a1e27;border:1px solid #262c3a;border-radius:14px;padding:16px;margin-bottom:10px}
-.tech h3{font-size:17px;margin-bottom:8px}
-.tech .none{color:#9aa3b2;font-size:14px}
-.srow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #262c3a;font-size:14px}
-.srow:first-of-type{border-top:0}
-.srow .sname{font-weight:700}
-.srow .smeta{color:#9aa3b2;font-size:12px;margin-top:2px}
-.srow .stheme{color:#ffb02e;font-size:12px;font-weight:700;margin-top:5px}
-.srow .sdesc{color:#c6ccd8;font-size:13px;line-height:1.45;margin-top:2px;max-width:460px}
+.tech{background:#12151d;border:1px solid #262c3a;border-radius:18px;padding:18px 14px;margin-bottom:14px}
+.tech h3{font-size:20px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.tech .cnt{background:#ffb02e;color:#111;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px}
+.tech .cnt.none-cnt{background:rgba(154,163,178,.18);color:#9aa3b2}
+.tech .none{color:#9aa3b2;font-size:15px;font-weight:700}
+.srow{display:flex;justify-content:space-between;gap:12px;background:#1a1e27;border:1px solid #2b3346;border-radius:16px;padding:16px;margin-bottom:10px}
+.srow:last-child{margin-bottom:0}
+.srow .sname{font-size:19px;font-weight:800}
+.srow .scode{color:#9aa3b2;font-size:14px;font-weight:600;margin-left:6px}
+.srow .stheme{color:#9aa3b2;font-size:14px;margin-top:6px}
+.srow .sdesc{color:#c6ccd8;font-size:13px;line-height:1.45;margin-top:4px;max-width:420px}
 .srow .sright{text-align:right;white-space:nowrap}
-.srow .sval{color:#c6ccd8;font-size:13px;margin-top:2px}
+.srow .sprice{font-size:19px;font-weight:800}
+.srow .srate{font-size:16px;font-weight:800;margin-top:6px}
+.srow .sval{color:#9aa3b2;font-size:12px;margin-top:6px}
 .pos{color:#ff6b5e}.neg{color:#5b9dff}
 </style>
 </head>
@@ -122,17 +126,17 @@ const SPECIAL=[
  {tech:"후발 순환주",items:[
   {name:"LG이노텍",theme:"로봇·자율주행·피지컬 AI",desc:"카메라모듈·전장 부품 기업. 로봇 테마 후발 관찰.",code:"011070",price:321000,rate:-1.68,value:571.42},
   {name:"로보티즈",theme:"로봇·자율주행·피지컬 AI",desc:"로봇 액추에이터 기업. 로봇 테마 후발 관찰.",code:"108490",price:269000,rate:-1.65,value:1004.30},
+  {name:"두산로보틱스",theme:"로봇·자율주행·피지컬 AI",desc:"협동로봇 기업. 로봇 테마 후발 관찰.",code:"454910",price:56200,rate:-1.06,value:264.53},
   {name:"아톤",theme:"보안",desc:"금융·공공 보안 솔루션 기업. 보안 테마 후발 관찰.",code:"158430",price:8020,rate:3.75,value:684.58},
-  {name:"케이사인",theme:"보안",desc:"암호·인증 보안 솔루션 기업. 보안 테마 후발 관찰.",code:"192250",price:12400,rate:1.81,value:61.66},
-  {name:"두산로보틱스",theme:"로봇·자율주행·피지컬 AI",desc:"협동로봇 기업. 로봇 테마 후발 관찰.",code:"454910",price:56200,rate:-1.06,value:264.53}
+  {name:"케이사인",theme:"보안",desc:"암호·인증 보안 솔루션 기업. 보안 테마 후발 관찰.",code:"192250",price:12400,rate:1.81,value:61.66}
  ]},
  {tech:"상한가→7할존",items:[]}
 ];
 const fmt=n=>n==null?"-":n.toLocaleString("ko-KR")+"원";
 const fmtValue=v=>v>=100?Math.round(v).toLocaleString("ko-KR")+"억원":v.toFixed(2)+"억원";
-function specialCard(s){
- const rows=s.items.length?s.items.map(p=>'<div class="srow"><div><div class="sname">'+p.name+'</div><div class="smeta">'+p.code+'</div><div class="stheme">'+p.theme+'</div><div class="sdesc">'+p.desc+'</div></div><div class="sright"><div>'+fmt(p.price)+' <span class="'+(p.rate>=0?'pos':'neg')+'">'+(p.rate>=0?'+':'')+p.rate.toFixed(2)+'%</span></div><div class="sval">거래대금 '+fmtValue(p.value)+'</div></div></div>').join(""):'<p class="none">해당 종목 없음</p>';
- return '<div class="tech"><h3>'+s.tech+' <span class="badge ing">'+s.items.length+'종목</span></h3>'+rows+'</div>';
+function specialCard(s,i){
+ const rows=s.items.length?s.items.map(p=>'<div class="srow"><div><div><span class="sname">'+p.name+'</span><span class="scode">'+p.code+'</span></div><div class="stheme">'+p.theme+'</div><div class="sdesc">'+p.desc+'</div></div><div class="sright"><div class="sprice">'+fmt(p.price)+'</div><div class="srate '+(p.rate>=0?'pos':'neg')+'">'+(p.rate>=0?'+':'')+p.rate.toFixed(2)+'%</div><div class="sval">거래대금 '+fmtValue(p.value)+'</div></div></div>').join(""):'<p class="none">해당 종목 없음 (0개)</p>';
+ return '<div class="tech"><h3>'+(i+1)+'. '+s.tech+' <span class="cnt'+(s.items.length?'':' none-cnt')+'">'+(s.items.length?s.items.length+'종목':'해당 없음')+'</span></h3>'+rows+'</div>';
 }
 document.getElementById("special").innerHTML=SPECIAL.map(specialCard).join("");
 function card(p,showLive){
