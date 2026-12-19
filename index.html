@@ -374,8 +374,14 @@ async function loadNews(code,name){
   box.innerHTML='<p class="ddesc">기사 목록을 바로 불러오지 못했어요. 아래 버튼으로 최신 관련기사를 확인하세요.</p>';
  }
 }
+let detailHistory=false;
 function openDetail(code,name){
  detailCode=code; detailDays=60;
+ // 휴대폰 뒤로가기가 페이지를 나가지 않고 상세창만 닫도록, 열 때 히스토리 항목을 하나 쌓는다.
+ try{
+  if(detailHistory)history.replaceState({stockDetail:true,code:code},"","#stock-"+code);
+  else{history.pushState({stockDetail:true,code:code},"","#stock-"+code);detailHistory=true;}
+ }catch(e){}
  document.querySelectorAll("#dtabs button").forEach(b=>b.classList.toggle("on",b.dataset.days==="60"));
  const rows=CHARTS[code]||[], last=rows[rows.length-1], prev=rows[rows.length-2];
  const info=INFO[code]||{};
@@ -392,14 +398,24 @@ function openDetail(code,name){
  requestAnimationFrame(drawChart);
  loadNews(code,name);
 }
-function closeDetail(){document.getElementById("detail").classList.add("hidden");document.body.style.overflow="";detailCode=null;}
+function closeDetail(fromBack){
+ const detail=document.getElementById("detail");
+ if(detail.classList.contains("hidden"))return;
+ detail.classList.add("hidden");document.body.style.overflow="";detailCode=null;
+ // ✕·배경으로 닫으면 쌓아 둔 히스토리 항목도 함께 소비해, 다음 뒤로가기가 정상 동작하게 한다.
+ if(detailHistory&&!fromBack){detailHistory=false;try{history.back();}catch(e){}}
+ else detailHistory=false;
+}
+window.addEventListener("popstate",()=>{
+ if(!document.getElementById("detail").classList.contains("hidden"))closeDetail(true);
+});
 document.addEventListener("click",e=>{
  if(e.target.closest("details"))return;
  const el=e.target.closest(".clickable[data-code]");
  if(el&&document.getElementById("content").classList.contains("hidden")===false)openDetail(el.dataset.code,el.dataset.name);
 });
-document.getElementById("dclose").addEventListener("click",closeDetail);
-document.getElementById("detail").addEventListener("click",e=>{if(e.target.id==="detail")closeDetail();});
+document.getElementById("dclose").addEventListener("click",()=>closeDetail(false));
+document.getElementById("detail").addEventListener("click",e=>{if(e.target.id==="detail")closeDetail(false);});
 document.getElementById("dtabs").addEventListener("click",e=>{
  const b=e.target.closest("button[data-days]");if(!b)return;
  detailDays=Number(b.dataset.days);
