@@ -72,6 +72,11 @@ h2{font-size:20px;margin:22px 0 4px}
 .srow .sprice{font-size:19px;font-weight:800}
 .srow .srate{font-size:16px;font-weight:800;margin-top:6px}
 .srow .sval{color:#9aa3b2;font-size:12px;margin-top:6px}
+.splan{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.splan span{background:#12151d;border:1px solid #2b3346;border-radius:10px;padding:7px 10px;font-size:13px;color:#9aa3b2}
+.splan b{color:#e8ecf4;margin-left:4px}
+.splan .stop b{color:#5b9dff}
+.splan .target b{color:#ff6b5e}
 .pos{color:#ff6b5e}.neg{color:#5b9dff}
 .clickable{cursor:pointer}
 .clickable:active{border-color:#ffb02e}
@@ -140,7 +145,7 @@ h2{font-size:20px;margin:22px 0 4px}
   <div class="dtheme" id="dtheme"></div>
   <p class="ddesc" id="ddesc"></p>
   <div class="tabs" id="dtabs">
-   <button data-days="20">1개월</button><button data-days="60">3개월</button><button data-days="120" class="on">6개월</button><button data-days="180">9개월</button>
+   <button data-days="20">1개월</button><button data-days="60" class="on">3개월</button><button data-days="120">6개월</button><button data-days="180">9개월</button>
   </div>
   <canvas id="dchart"></canvas>
   <p class="legend">일봉 · <b style="color:#ffb02e">5일선</b> <b style="color:#3ddc84">20일선</b> <b style="color:#b388ff">60일선</b> · 아래 막대는 거래량 · 2026년 12월 18일 종가 기준</p>
@@ -197,7 +202,7 @@ const SPECIAL=[
 const fmt=n=>n==null?"-":n.toLocaleString("ko-KR")+"원";
 const fmtValue=v=>v>=100?Math.round(v).toLocaleString("ko-KR")+"억원":v.toFixed(2)+"억원";
 function specialCard(s,i){
- const rows=s.items.length?s.items.map(p=>'<div class="srow"><div><div><span class="sname">'+p.name+'</span><span class="scode">'+p.code+'</span></div><div class="stheme">'+p.theme+'</div><div class="sdesc">'+p.desc+'</div></div><div class="sright"><div class="sprice">'+fmt(p.price)+'</div><div class="srate '+(p.rate>=0?'pos':'neg')+'">'+(p.rate>=0?'+':'')+p.rate.toFixed(2)+'%</div><div class="sval">거래대금 '+fmtValue(p.value)+'</div></div></div>').join(""):'<p class="none">해당 종목 없음 (0개)</p>';
+ const rows=s.items.length?s.items.map(p=>'<div class="srow clickable" data-code="'+p.code+'" data-name="'+p.name+'"><div><div><span class="sname">'+p.name+'</span><span class="scode">'+p.code+'</span></div><div class="stheme">'+p.theme+'</div><div class="sdesc">'+p.desc+'</div><div class="splan"><span>매수<b>'+fmt(p.price)+'</b></span><span class="stop">손절<b>'+fmt(Math.round(p.price*0.93))+'</b></span><span class="target">최대 목표<b>'+fmt(Math.round(p.price*1.15))+'</b></span></div></div><div class="sright"><div class="sprice">'+fmt(p.price)+'</div><div class="srate '+(p.rate>=0?'pos':'neg')+'">'+(p.rate>=0?'+':'')+p.rate.toFixed(2)+'%</div><div class="sval">거래대금 '+fmtValue(p.value)+'</div></div></div>').join(""):'<p class="none">해당 종목 없음 (0개)</p>';
  return '<div class="tech"><h3>'+(i+1)+'. '+s.tech+' <span class="cnt'+(s.items.length?'':' none-cnt')+'">'+(s.items.length?s.items.length+'종목':'해당 없음')+'</span></h3>'+rows+'</div>';
 }
 document.getElementById("special").innerHTML=SPECIAL.map(specialCard).join("");
@@ -217,7 +222,7 @@ const CHARTS={"000100":[["26.03.30",96700,98600,96300,98500,145177],["26.03.31",
 const INFO={};
 SPECIAL.forEach(s=>s.items.forEach(p=>{if(!INFO[p.code])INFO[p.code]={theme:p.theme,desc:p.desc,value:p.value};}));
 PICKS.concat(ENDED).forEach(p=>{if(!INFO[p.code])INFO[p.code]={desc:p.note};else if(!INFO[p.code].desc)INFO[p.code].desc=p.note;});
-let detailCode=null, detailDays=120;
+let detailCode=null, detailDays=60;
 function maAt(rows,i,n){if(i<n-1)return null;let s=0;for(let j=i-n+1;j<=i;j++)s+=rows[j][4];return s/n;}
 function drawChart(){
  const rows=(CHARTS[detailCode]||[]).slice(-detailDays);
@@ -274,14 +279,15 @@ function pickNewsItems(data){
   const dt=it.datetime||it.date||it.publishedAt||it.createdAt||"";
   let url=it.url||it.link||"";
   if(!url&&it.id&&it.officeId)url="https://n.news.naver.com/article/"+it.officeId+"/"+it.id;
-  return {title:title.replace(/<[^>]*>/g,""),office:office,dt:String(dt).slice(0,16),url:url};
+  const d=String(dt); const dtText=/^\d{12}$/.test(d)?d.slice(4,6)+"/"+d.slice(6,8)+" "+d.slice(8,10)+":"+d.slice(10,12):d.slice(0,16);
+   return {title:title.replace(/<[^>]*>/g,"").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'"),office:office,dt:dtText,url:url};
  }).filter(it=>it.title&&it.url).slice(0,8);
 }
 async function loadNews(code,name){
  const box=document.getElementById("dnews");
  box.innerHTML='<p class="ddesc">관련기사를 불러오는 중이에요...</p>';
  try{
-  const res=await fetch("https://m.stock.naver.com/api/news/stock/"+code+"?pageSize=8&page=1",{cache:"no-store"});
+  const res=await fetch("https://stock-prices.rrion39.workers.dev/news?code="+encodeURIComponent(code),{cache:"no-store"});
   if(!res.ok)throw new Error("bad");
   const items=pickNewsItems(await res.json());
   if(detailCode!==code)return;
@@ -293,8 +299,8 @@ async function loadNews(code,name){
  }
 }
 function openDetail(code,name){
- detailCode=code; detailDays=120;
- document.querySelectorAll("#dtabs button").forEach(b=>b.classList.toggle("on",b.dataset.days==="120"));
+ detailCode=code; detailDays=60;
+ document.querySelectorAll("#dtabs button").forEach(b=>b.classList.toggle("on",b.dataset.days==="60"));
  const rows=CHARTS[code]||[], last=rows[rows.length-1], prev=rows[rows.length-2];
  const info=INFO[code]||{};
  document.getElementById("dname").textContent=name;
