@@ -55,6 +55,14 @@ h2{font-size:20px;margin:22px 0 4px}
 .live.hit-base .hit-label{background:#ffb02e;color:#111}
 .live.hit-p5 .hit-label{background:#ff6b5e;color:#fff}
 .live.hit-p10 .hit-label{background:#ffd60a;color:#111}
+.visits{background:#12151d;border:1px solid #262c3a;border-radius:14px;padding:14px}
+.visits .vtoday{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.visits .vtoday b{font-size:26px;display:block}
+.visits .vtoday span{color:#9aa3b2;font-size:12px}
+.vrow{display:grid;grid-template-columns:64px 1fr 92px;gap:8px;align-items:center;font-size:13px;padding:5px 0;color:#c6ccd8}
+.vbar{background:#262c3a;border-radius:999px;height:10px;overflow:hidden}
+.vbar i{display:block;height:100%;background:#ffb02e;border-radius:999px;min-width:0}
+.vrow .vnum{text-align:right;white-space:nowrap}
 .color-legend{color:#9aa3b2;font-size:13px;margin:-6px 0 16px;line-height:1.6}
 .color-legend b{font-weight:800}
 .tech{background:#12151d;border:1px solid #262c3a;border-radius:18px;padding:14px 12px;margin-bottom:12px}
@@ -136,6 +144,9 @@ h2{font-size:20px;margin:22px 0 4px}
     <a class="stat" href="#sec-ended"><b>4</b><span>종료된 종목</span><small>눌러서 바로 보기 ›</small></a>
   </div>
   <p class="color-legend">현재가 도달 표시 · <b style="color:#ffb02e">기준가 도달 주황</b> · <b style="color:#ff8a7d">+5% 도달 빨강</b> · <b style="color:#ffd60a">+10% 도달 금테</b></p>
+  <h2 id="sec-visits">접속 통계</h2>
+  <p class="h2sub">일일 접속자(기기 기준) · 최근 7일</p>
+  <div class="visits" id="visits"><p class="sub" style="margin:0">접속 통계 확인 중...</p></div>
   <h2 id="sec-common">공통 테마 출현</h2>
   <p class="h2sub">일자별 확인 기록 · 간결 표시</p>
   <div class="common">
@@ -499,10 +510,24 @@ async function refreshLivePrices(){
   });
  }catch(e){}
 }
+let visitRecorded=false;
+async function recordVisit(){
+ if(visitRecorded)return; visitRecorded=true;
+ const box=document.getElementById("visits");
+ try{
+  const res=await fetch("https://stock-prices.rrion39.workers.dev/visit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({device:deviceId(),key_hash:storeGet("stock_key_hash")||""}),cache:"no-store"});
+  const data=await res.json();
+  if(!data.ok)throw new Error("visit");
+  const max=Math.max(1,...data.days.map(d=>d.visitors));
+  box.innerHTML='<div class="vtoday"><div><b>'+data.today.visitors+'명</b><span>오늘 접속자</span></div><div><b>'+data.today.hits+'회</b><span>오늘 접속</span></div><div><b>'+data.total_visitors+'명</b><span>누적 접속자</span></div></div>'
+   +data.days.map(d=>'<div class="vrow"><span>'+d.day.slice(5).replace("-","/")+'</span><span class="vbar"><i style="width:'+Math.round(d.visitors/max*100)+'%"></i></span><span class="vnum">'+d.visitors+'명 · '+d.hits+'회</span></div>').join("");
+ }catch(e){ if(box)box.innerHTML='<p class="sub" style="margin:0">접속 통계를 불러오지 못했어요.</p>'; }
+}
 function unlock(){
  document.getElementById("gate").classList.add("hidden");
  document.getElementById("content").classList.remove("hidden");
  refreshLivePrices();
+ recordVisit();
  setInterval(refreshLivePrices,30000);
 }
 let verifyRetried=false;
