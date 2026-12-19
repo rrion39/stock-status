@@ -57,7 +57,8 @@ h2{font-size:20px;margin:22px 0 4px}
 .live.hit-p10 .hit-label{background:#ffd60a;color:#111}
 .color-legend{color:#9aa3b2;font-size:13px;margin:-6px 0 16px;line-height:1.6}
 .color-legend b{font-weight:800}
-.tech{background:#12151d;border:1px solid #262c3a;border-radius:18px;padding:18px 14px;margin-bottom:14px}
+.tech{background:#12151d;border:1px solid #262c3a;border-radius:18px;padding:14px 12px;margin-bottom:12px}
+.splan{margin-top:8px}.splan summary{color:#ffb02e;font-size:12px;font-weight:700;cursor:pointer;list-style:none}.splan summary::-webkit-details-marker{display:none}
 .tech h3{font-size:20px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .tech .cnt{background:#ffb02e;color:#111;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px}
 .tech .cnt.none-cnt{background:rgba(154,163,178,.18);color:#9aa3b2}
@@ -136,7 +137,7 @@ h2{font-size:20px;margin:22px 0 4px}
   </div>
   <p class="color-legend">현재가 도달 표시 · <b style="color:#ffb02e">기준가 도달 주황</b> · <b style="color:#ff8a7d">+5% 도달 빨강</b> · <b style="color:#ffd60a">+10% 도달 금테</b></p>
   <h2>특별관리 5가지</h2>
-  <p class="h2sub">2026년 12월 18일 종가 기준 관찰 후보 · 거래대금은 20일 평균 · 매수·손절·목표와 1차·2차 매도, 나머지 자율 구간을 표시해요 · 종목을 누르면 차트와 관련기사가 열려요</p>
+  <p class="h2sub">12월 18일 종가 기준 관찰 후보 · 종목을 누르면 차트·관련기사</p>
   <div id="special"></div>
   <h2>신규 추천종목</h2>
   <p class="h2sub">가장 최근 추천일 · 2026년 12월 17일 · 3종목</p>
@@ -225,13 +226,23 @@ function specialPlan(p){
   +add
   +'<div class="stop"><span>손절 구간</span><b>'+zoneText(p.price,-8.0,-7.0)+' (-8.0%~-7.0%)</b></div>'
   +'<div class="target"><span>최대 목표 구간</span><b>'+zoneText(p.price,12.0,15.0)+' (+12.0%~+15.0%)</b></div>'
-  +'<div class="sell"><span>1차 매도 30%</span><b>'+zoneText(p.price,5.0,7.0)+' (+5.0%~+7.0%)</b></div>'
-  +'<div class="sell"><span>2차 매도 20%</span><b>'+zoneText(p.price,10.0,12.0)+' (+10.0%~+12.0%)</b></div>'
-  +'<div class="rest"><span>나머지 50%</span><b>자율 · 최대 목표 구간 참고</b></div>'
   +'</div>';
 }
 function specialCard(s,i){
- const rows=s.items.length?s.items.map(p=>'<div class="srow clickable" data-code="'+p.code+'" data-name="'+p.name+'"><div><div><span class="sname">'+p.name+'</span><span class="scode">'+p.code+'</span></div><div class="stheme">'+p.theme+'</div><div class="sdesc">'+p.desc+'</div>'+specialPlan(p)+'</div><div class="sright"><div class="sprice">'+fmt(p.price)+'</div><div class="srate '+(p.rate>=0?'pos':'neg')+'">'+(p.rate>=0?'+':'')+p.rate.toFixed(2)+'%</div><div class="sval">거래대금 '+fmtValue(p.value)+'</div></div></div>').join(""):'<p class="none">해당 종목 없음 (0개)</p>';
+ const rows=s.items.length?s.items.map(p=>{
+  const p5=Math.round(p.price*1.05),p10=Math.round(p.price*1.10);
+  return '<div class="card clickable" data-code="'+p.code+'" data-name="'+p.name+'">'
+  +'<div class="top"><span class="name">'+p.name+'</span><span class="badge '+(p.rate>=0?'up':'ing')+'">'+(p.rate>=0?'+':'')+p.rate.toFixed(2)+'%</span></div>'
+  +'<div class="meta">'+p.code+' · '+p.theme+' · 거래대금 '+fmtValue(p.value)+'</div>'
+  +'<div class="prices"><div><span>기준가</span>'+fmt(p.price)+'</div><div><span>+5%</span>'+fmt(p5)+'</div><div><span>+10%</span>'+fmt(p10)+'</div></div>'
+  +'<div class="sellplan">'
+  +'<div><span>1차 매도 30%</span><b>+5% 도달 시 · '+fmt(p5)+'</b></div>'
+  +'<div><span>2차 매도 20%</span><b>+10% 도달 시 · '+fmt(p10)+'</b></div>'
+  +'<div class="rest"><span>나머지 50%</span><b>자율 · 각자 계획해서 추적</b></div>'
+  +'</div>'
+  +'<details class="splan"><summary>매수존·손절·목표 보기 ›</summary>'+specialPlan(p)+'</details>'
+  +'<p class="tap-hint">눌러서 차트·관련기사 보기 ›</p></div>';
+ }).join(""):'<p class="none">해당 종목 없음 (0개)</p>';
  return '<div class="tech"><h3>'+(i+1)+'. '+s.tech+' <span class="cnt'+(s.items.length?'':' none-cnt')+'">'+(s.items.length?s.items.length+'종목':'해당 없음')+'</span></h3>'+rows+'</div>';
 }
 document.getElementById("special").innerHTML=SPECIAL.map(specialCard).join("");
@@ -356,6 +367,7 @@ function openDetail(code,name){
 }
 function closeDetail(){document.getElementById("detail").classList.add("hidden");document.body.style.overflow="";detailCode=null;}
 document.addEventListener("click",e=>{
+ if(e.target.closest("details"))return;
  const el=e.target.closest(".clickable[data-code]");
  if(el&&document.getElementById("content").classList.contains("hidden")===false)openDetail(el.dataset.code,el.dataset.name);
 });
