@@ -573,7 +573,7 @@ function unlock(){
  document.getElementById("content").classList.remove("hidden");
  refreshLivePrices();
  recordVisit();
- setInterval(refreshLivePrices,30000);
+ setInterval(refreshLivePrices,5000);
 }
 let verifyRetried=false;
 async function tryOpen(hash,action){
