@@ -161,6 +161,19 @@ h2{font-size:20px;margin:22px 0 4px}
 .rtargets span{color:#9aa3b2;font-size:13px;flex:none}
 .rtargets b{color:#ff8a7d;font-size:15px;text-align:right;line-height:1.4}
 .rtargets .max b{color:#ffd60a}
+.rtargets div.done-p5{background:rgba(255,107,94,.20);border-color:#ff6b5e}
+.rtargets div.done-p5 span{color:#ff8a7d;font-weight:800}
+.rtargets div.done-p10,.rtargets div.done-max{background:rgba(255,59,48,.30);border-color:#ffd60a;box-shadow:0 0 0 1px #ffd60a inset}
+.rtargets div.done-p10 span,.rtargets div.done-max span{color:#ffd60a;font-weight:800}
+.rtargets .done-badge{display:inline-block;background:#ff6b5e;color:#fff}
+.rtargets div.done-p10 .done-badge,.rtargets div.done-max .done-badge{background:#ffd60a;color:#111}
+.badge.target{background:rgba(255,107,94,.22);color:#ff8a7d;border:1px solid #ff6b5e}
+.badge.max{background:rgba(255,214,10,.18);color:#ffd60a;border:1px solid #ffd60a}
+.prices.four{grid-template-columns:1fr 1fr 1fr 1fr}
+@media(max-width:560px){.prices.four{grid-template-columns:1fr 1fr}}
+.prices .done-max{background:rgba(255,59,48,.38);border-color:#ffd60a;color:#fff;box-shadow:0 0 0 1px #ffd60a inset}
+.prices .done-max span{color:#ffd60a;font-weight:800}
+.prices .done-max .done-badge{display:inline-block;background:#ffd60a;color:#111}
 .rhow{background:#12151d;border:1px dashed #333b4f;border-radius:12px;padding:11px 12px;color:#c6ccd8;font-size:13.5px;line-height:1.6;margin-bottom:12px}
 .rhow b{color:#ffb02e}
 </style>
@@ -223,10 +236,10 @@ h2{font-size:20px;margin:22px 0 4px}
     <div class="rcat-head"><span class="rcat-badge">공통종목</span><b>바이오</b><span class="meta2">3종목 같이 출현</span></div>
     <p class="rcat-why">바이오 관련주도 같이 떴어요. 전선·전력과 함께 빠지지 않게 같이 추적해요.</p>
     <div class="rcard">
-      <div class="rcard-top"><b>펩트론</b><span>기준가 <b>88,200원</b></span></div>
+      <div class="rcard-top"><b>펩트론 <span class="badge target">+5% 도달</span></b><span>기준가 <b>88,200원</b></span></div>
       <div class="rbuy"><span>매수존 · 이 구간에 들어오면 관심</span><b>86,436 ~ 89,082원</b></div>
       <div class="rtargets">
-        <div><span>1차 매도 · 원래 수량 30%</span><b>+5% 달성 시 · 92,610원</b></div>
+        <div class="done-p5"><span>1차 매도 · 원래 수량 30%</span><b>+5% 달성 시 · 92,610원<em class="done-badge">완료</em></b></div>
         <div><span>2차 매도 · 남은 70%의 50%</span><b>+10%부터 고점 추적 · 고점 -2% 눌림 시 원래 수량 35% (최대 +25%) · 무장 기준 97,020원</b></div>
         <div class="max"><span>최대 목표</span><b>98,784 ~ 101,430원</b></div>
       </div>
@@ -254,19 +267,19 @@ h2{font-size:20px;margin:22px 0 4px}
     <div class="rcat-head"><span class="rcat-badge follow">후발주</span><b>로봇</b><span class="meta2">관찰 순위</span></div>
     <p class="rcat-why">대장주가 먼저 간 뒤, 같은 테마에서 아직 덜 오른 종목을 미리 순위 매겨 둔 거예요.</p>
     <div class="rcard">
-      <div class="rcard-top"><b>로보티즈</b><span>기준가 <b>269,000원</b></span></div>
+      <div class="rcard-top"><b>로보티즈 <span class="badge target">+5% 도달</span></b><span>기준가 <b>269,000원</b></span></div>
       <div class="rbuy"><span>매수존 · 이 구간에 들어오면 관심</span><b>263,620 ~ 271,690원</b></div>
       <div class="rtargets">
-        <div><span>1차 매도 · 원래 수량 30%</span><b>+5% 달성 시 · 282,450원</b></div>
+        <div class="done-p5"><span>1차 매도 · 원래 수량 30%</span><b>+5% 달성 시 · 282,450원<em class="done-badge">완료</em></b></div>
         <div><span>2차 매도 · 남은 70%의 50%</span><b>+10%부터 고점 추적 · 고점 -2% 눌림 시 원래 수량 35% (최대 +25%) · 무장 기준 295,900원</b></div>
         <div class="max"><span>최대 목표</span><b>301,280 ~ 309,350원</b></div>
       </div>
     </div>
     <div class="rcard">
-      <div class="rcard-top"><b>두산로보틱스</b><span>기준가 <b>56,200원</b></span></div>
+      <div class="rcard-top"><b>두산로보틱스 <span class="badge target">+5% 도달</span></b><span>기준가 <b>56,200원</b></span></div>
       <div class="rbuy"><span>매수존 · 이 구간에 들어오면 관심</span><b>55,076 ~ 56,762원</b></div>
       <div class="rtargets">
-        <div><span>1차 매도 · 원래 수량 30%</span><b>+5% 달성 시 · 59,010원</b></div>
+        <div class="done-p5"><span>1차 매도 · 원래 수량 30%</span><b>+5% 달성 시 · 59,010원<em class="done-badge">완료</em></b></div>
         <div><span>2차 매도 · 남은 70%의 50%</span><b>+10%부터 고점 추적 · 고점 -2% 눌림 시 원래 수량 35% (최대 +25%) · 무장 기준 61,820원</b></div>
         <div class="max"><span>최대 목표</span><b>62,944 ~ 64,630원</b></div>
       </div>
@@ -327,7 +340,7 @@ const PICKS=[
  {name:"삼성전기",code:"009150",date:"12월 17일",end:"2027.01.17",base:954000,high:1019000,highDate:"12월 18일",p5:1001700,p10:1049400,status:"up",label:"+5% 도달",isNew:true,note:"12월 18일 +5% 도달, 후속글 게시 완료. 12월 21일 12시 현재 986,500원, 고가 1,004,000원. 다음 목표는 +10% 구간."},
  {name:"GST",code:"083450",date:"12월 17일",end:"2027.01.17",base:46450,high:47500,highDate:"12월 17일",p5:48773,p10:51095,status:"warn",label:"주의",isNew:true,note:"12월 21일 12시 현재 46,200원으로 계획선 위 회복 유지, 저가 45,450원. 추적 유지."},
  {name:"SK하이닉스",code:"000660",date:"12월 14일",end:"2027.01.14",base:1165000,high:1267000,highDate:"12월 18일",p5:1223250,p10:1281500,status:"up",label:"+5% 도달",note:"+5% 도달, 후속글 게시 완료. 12월 21일 12시 현재 1,234,000원, 고가 1,244,000원. 다음 목표는 +10% 구간."},
- {name:"코스맥스",code:"192820",date:"12월 15일",end:"2027.01.15",base:349000,high:368000,highDate:"12월 16일",p5:366450,p10:383900,status:"warn",label:"주의",note:"+5% 도달 후 12월 21일 장중 계획선 아래 이탈, 12시 현재 344,500원·저가 339,000원. 종료 확정은 종가 기준, 추적 유지."},
+ {name:"코스맥스",code:"192820",date:"12월 15일",end:"2027.01.15",base:349000,high:368000,highDate:"12월 16일",p5:366450,p10:383900,status:"warn",label:"+5% 도달 · 주의",note:"+5% 도달 후 12월 21일 장중 계획선 아래 이탈, 12시 현재 344,500원·저가 339,000원. 종료 확정은 종가 기준, 추적 유지."},
  {name:"삼성SDI",code:"006400",date:"12월 15일",end:"2027.01.15",base:484500,high:490000,highDate:"12월 17일",p5:508725,p10:532950,status:"ing",label:"진행 중",note:"아직 +5% 구간 전. 12월 21일 12시 현재 469,500원, 고가 483,000원. 추적 중."},
  {name:"오이솔루션",code:"138080",date:"12월 16일",end:"2027.01.16",base:26850,high:28300,highDate:"12월 18일",p5:28193,p10:29540,status:"up",label:"+5% 도달",note:"12월 18일 +5% 도달, 후속글 게시 완료. 12월 21일 12시 현재 28,450원, 고가 28,750원. 다음 목표는 +10% 구간."},
  {name:"LG이노텍",code:"011070",date:"12월 10일",end:"2027.01.10",base:331500,high:348750,highDate:"12월 21일",p5:348075,p10:364650,status:"up",label:"+5% 도달",note:"12월 21일 +5% 도달, 후속글 게시 완료. 12시 현재 339,500원. 다음 목표는 +10% 구간."}
@@ -342,9 +355,9 @@ const ENDED=[
 const SPECIAL=[
  {tech:"매물대 두드림",items:[]},
  {tech:"눌림 상승 돌파",items:[
-  {name:"엑스페릭스",theme:"생체인식·AI 보안",desc:"지문 신원확인 솔루션 기업. 양자내성암호 적용 추진으로 보안 테마 관찰. 12/21 고가 2,075원 +5% 도달, 12시 현재 2,050원 · 매수가 터치 후 상승.",code:"317770",price:1940,rate:7.36,value:4.23},
-  {name:"신풍",theme:"제지·포장재",desc:"판지·백판지 유통 기업. 거래대금이 작아 변동성 주의. 12/21 고가 1,220원 최대목표 도달, 12시 현재 1,177원 · 매수가 미터치 상승.",code:"002870",price:979,rate:4.37,value:0.62},
-  {name:"셀비온",theme:"바이오·방사성의약품",desc:"방사성 의약품 기반 항암 치료제 개발 기업. 12/21 고가 14,440원 +5% 도달, 12시 현재 14,050원 · 갭상승으로 인한 매수 실패.",code:"308430",price:13440,rate:5.66,value:4.52}
+  {name:"엑스페릭스",theme:"생체인식·AI 보안",desc:"지문 신원확인 솔루션 기업. 양자내성암호 적용 추진으로 보안 테마 관찰. 12/21 고가 2,075원 +5% 도달, 12시 현재 2,050원 · 매수가 터치 후 상승.",code:"317770",high:2075,current:2040,stage:"+5% 도달",entry:"매수가 터치 후 상승",targetNote:"12월 21일 장중 고가 2,075원으로 +5% 도달, 12시 현재 2,040원. 현재가도 +5%선 위 유지. 다음 목표는 +10% 구간.",price:1940,rate:7.36,value:4.23},
+  {name:"신풍",theme:"제지·포장재",desc:"판지·백판지 유통 기업. 거래대금이 작아 변동성 주의. 12/21 고가 1,220원 최대목표 도달, 12시 현재 1,177원 · 매수가 미터치 상승.",code:"002870",high:1220,current:1126,stage:"최대 +15% 도달",entry:"매수가 미터치 상승",targetNote:"12월 21일 장중 고가 1,220원으로 최대 +15% 도달, 12시 현재 1,126원으로 최대목표선 유지.",price:979,rate:4.37,value:0.62},
+  {name:"셀비온",theme:"바이오·방사성의약품",desc:"방사성 의약품 기반 항암 치료제 개발 기업. 12/21 고가 14,440원 +5% 도달, 12시 현재 14,050원 · 갭상승으로 인한 매수 실패.",code:"308430",high:14440,current:13930,stage:"+5% 도달",entry:"갭상승으로 인한 매수 실패",targetNote:"12월 21일 장중 고가 14,440원으로 +5% 도달, 12시 현재 13,930원으로 +5%선 아래 되밀림. 다음 목표는 +10% 구간.",price:13440,rate:5.66,value:4.52}
  ]},
  {tech:"눌림 오칠존",items:[
   {name:"키움증권",theme:"증권",desc:"온라인 증권 대표주. 거래대금이 큰 증권 테마 종목.",code:"039490",price:240500,rate:1.48,value:391.52},
@@ -358,10 +371,10 @@ const SPECIAL=[
  ]},
  {tech:"후발 순환주",items:[
   {name:"LG이노텍",theme:"로봇·자율주행·피지컬 AI",desc:"카메라모듈·전장 부품 기업. 로봇 테마 후발 관찰.",code:"011070",price:321000,rate:-1.68,value:571.42},
-  {name:"로보티즈",theme:"로봇·자율주행·피지컬 AI",desc:"로봇 액추에이터 기업. 로봇 테마 후발 관찰. 12/21 고가 283,000원 +5% 도달, 12시 현재 273,000원 · 매수가 미터치 상승.",code:"108490",price:269000,rate:-1.65,value:1004.30},
-  {name:"두산로보틱스",theme:"로봇·자율주행·피지컬 AI",desc:"협동로봇 기업. 로봇 테마 후발 관찰. 12/21 고가 59,300원 +5% 도달, 12시 현재 59,100원 · 매수가 미터치 상승.",code:"454910",price:56200,rate:-1.06,value:264.53},
-  {name:"아톤",theme:"보안",desc:"금융·공공 보안 솔루션 기업. 보안 테마 후발 관찰. 12/21 고가 9,350원 최대목표 도달, 12시 현재 8,790원 · 갭상승으로 인한 매수 실패.",code:"158430",price:8020,rate:3.75,value:684.58},
-  {name:"케이사인",theme:"보안",desc:"암호·인증 보안 솔루션 기업. 보안 테마 후발 관찰. 12/21 고가 13,080원 +5% 도달, 12시 현재 12,240원 · 매수가 터치 후 상승.",code:"192250",price:12400,rate:1.81,value:61.66}
+  {name:"로보티즈",theme:"로봇·자율주행·피지컬 AI",desc:"로봇 액추에이터 기업. 로봇 테마 후발 관찰. 12/21 고가 283,000원 +5% 도달, 12시 현재 273,000원 · 매수가 미터치 상승.",code:"108490",high:283000,current:272500,stage:"+5% 도달",entry:"매수가 미터치 상승",targetNote:"12월 21일 장중 고가 283,000원으로 +5% 도달, 12시 현재 272,500원으로 +5%선 아래 되밀림. 다음 목표는 +10% 구간.",price:269000,rate:-1.65,value:1004.30},
+  {name:"두산로보틱스",theme:"로봇·자율주행·피지컬 AI",desc:"협동로봇 기업. 로봇 테마 후발 관찰. 12/21 고가 59,300원 +5% 도달, 12시 현재 59,100원 · 매수가 미터치 상승.",code:"454910",high:59300,current:58700,stage:"+5% 도달",entry:"매수가 미터치 상승",targetNote:"12월 21일 장중 고가 59,300원으로 +5% 도달, 12시 현재 58,700원으로 +5%선 아래 소폭 되밀림. 다음 목표는 +10% 구간.",price:56200,rate:-1.06,value:264.53},
+  {name:"아톤",theme:"보안",desc:"금융·공공 보안 솔루션 기업. 보안 테마 후발 관찰. 12/21 고가 9,350원 최대목표 도달, 12시 현재 8,790원 · 갭상승으로 인한 매수 실패.",code:"158430",high:9350,current:8690,stage:"최대 +15% 도달",entry:"갭상승으로 인한 매수 실패",targetNote:"12월 21일 장중 고가 9,350원으로 최대 +15% 도달, 12시 현재 8,690원으로 최대목표선 아래 되밀림.",price:8020,rate:3.75,value:684.58},
+  {name:"케이사인",theme:"보안",desc:"암호·인증 보안 솔루션 기업. 보안 테마 후발 관찰. 12/21 고가 13,080원 +5% 도달, 12시 현재 12,240원 · 매수가 터치 후 상승.",code:"192250",high:13080,current:12030,stage:"+5% 도달",entry:"매수가 터치 후 상승",targetNote:"12월 21일 장중 고가 13,080원으로 +5% 도달, 12시 현재 12,030원으로 기준가 아래 되밀림. 다음 목표는 +10% 구간.",price:12400,rate:1.81,value:61.66}
  ]},
  {tech:"상한가→7할존",items:[]}
 ];
@@ -385,16 +398,23 @@ function specialPlan(p){
 }
 function specialCard(s,i){
  const rows=s.items.length?s.items.map(p=>{
-  const p5=Math.round(p.price*1.05),p10=Math.round(p.price*1.10);
-  return '<div class="card clickable" data-code="'+p.code+'" data-name="'+p.name+'">'
-  +'<div class="top"><span class="name">'+p.name+'</span><span class="badge '+(p.rate>=0?'up':'ing')+'">'+(p.rate>=0?'+':'')+p.rate.toFixed(2)+'%</span></div>'
-  +'<div class="meta">'+p.code+' · '+p.theme+' · 거래대금 '+fmtValue(p.value)+'</div>'
-  +'<div class="prices"><div><span>기준가</span>'+fmt(p.price)+'</div><div><span>+5%</span>'+fmt(p5)+'</div><div><span>+10%</span>'+fmt(p10)+'</div></div>'
+  const p5=Math.round(p.price*1.05),p10=Math.round(p.price*1.10),pmax=Math.round(p.price*1.15);
+  const done5=p.high&&p.high>=p5, done10=p.high&&p.high>=p10, doneMax=p.high&&p.high>=pmax;
+  const curRate=p.current?((p.current-p.price)/p.price*100):null;
+  const highRate=p.high?((p.high-p.price)/p.price*100):null;
+  const liveLabel=doneMax?(p.current>=pmax?'최대 +15% 도달':'최대 +15% 장중 도달 · 현재 되밀림'):done10?(p.current>=p10?'+10% 도달':'+10% 장중 도달 · 현재 되밀림'):done5?(p.current>=p5?'+5% 도달':'+5% 장중 도달 · 현재 되밀림'):'';
+  return '<div class="card clickable" data-code="'+p.code+'" data-name="'+p.name+'" data-base="'+p.price+'" data-p5="'+p5+'" data-p10="'+p10+'" data-high="'+(p.high||'')+'">'
+  +'<div class="top"><span class="name">'+p.name+'</span>'+(p.stage?'<span class="badge '+(doneMax?'max':'target')+'">'+p.stage+'</span>':'')+'<span class="badge '+(p.rate>=0?'up':'ing')+'">'+(p.rate>=0?'+':'')+p.rate.toFixed(2)+'%</span></div>'
+  +'<div class="meta">'+p.code+' · '+p.theme+' · 거래대금 '+fmtValue(p.value)+(p.entry?' · '+p.entry:'')+'</div>'
+  +'<div class="prices four"><div class="price-base"><span>기준가</span>'+fmt(p.price)+'</div><div class="price-p5'+(done5?' done-p5':'')+'"><span>+5%<em class="done-badge">완료</em></span>'+fmt(p5)+'</div><div class="price-p10'+(done10?' done-p10':'')+'"><span>+10%<em class="done-badge">완료</em></span>'+fmt(p10)+'</div><div class="price-max'+(doneMax?' done-max':'')+'"><span>최대 +15%<em class="done-badge">완료</em></span>'+fmt(pmax)+'</div></div>'
+  +(p.current?'<div class="live'+(doneMax||done10?' hit-p10':done5?' hit-p5':'')+'"><span>현재가 <b class="cur-price">'+fmt(p.current)+'</b></span>'+(liveLabel?'<span class="hit-label">'+liveLabel+'</span>':'')+'<span class="cur-rate" style="color:'+(curRate>=0?'#ff6b5e':'#5b9dff')+'">'+(curRate>=0?'+':'')+curRate.toFixed(2)+'%</span></div>':'')
+  +(p.high?'<div class="high"><span>최고점 <b class="high-price">'+fmt(p.high)+'</b> <span class="high-date">(12월 21일)</span></span><span class="high-rate" style="color:#ff6b5e">+'+highRate.toFixed(2)+'%</span></div>':'')
   +'<div class="sellplan">'
-  +'<div><span>1차 매도 · 원래 수량 30%</span><b>+5% 달성 시 · '+fmt(p5)+'</b></div>'
-  +'<div><span>2차 매도 · 남은 70%의 50%</span><b>+10%부터 고점 추적 · 고점 -2% 눌림 시 원래 수량 35% (최대 +25%) · 무장 기준 '+fmt(p10)+'</b></div>'
+  +'<div class="sell-p5'+(done5?' done-p5':'')+'"><span>1차 매도 · 원래 수량 30%</span><b>+5% 달성 시 · '+fmt(p5)+'<em class="done-badge">완료</em></b></div>'
+  +'<div class="sell-p10'+(done10?' done-p10':'')+'"><span>2차 매도 · 남은 70%의 50%</span><b>+10%부터 고점 추적 · 고점 -2% 눌림 시 원래 수량 35% (최대 +25%) · 무장 기준 '+fmt(p10)+'<em class="done-badge">무장</em></b></div>'
   +'<div class="rest"><span>나머지 35%</span><b>쭉 보유 · 추세 꺾이면 매도</b></div>'
   +'</div>'
+  +(p.targetNote?'<p class="note">'+p.targetNote+'</p>':'')
   +'<details class="splan"><summary>매수존·손절·목표 보기 ›</summary>'+specialPlan(p)+'</details>'
   +'<p class="tap-hint">눌러서 차트·관련기사 보기 ›</p></div>';
  }).join(""):'<p class="none">해당 종목 없음 (0개)</p>';
@@ -657,7 +677,9 @@ async function refreshLivePrices(){
     live.classList.toggle("hit-p5",level===2);
     live.classList.toggle("hit-p10",level===3);
     const label=live.querySelector(".hit-label");
-    if(label)label.textContent=level===3?"+10% 도달":level===2?"+5% 도달":level===1?"기준가 도달":"기준가 아래";
+    const doneHigh=Math.max(prevHigh,cur);
+    if(label)label.textContent=level===3?"+10% 도달":level===2?"+5% 도달":doneHigh>=p10?"+10% 장중 도달 · 현재 되밀림":doneHigh>=p5?"+5% 장중 도달 · 현재 되밀림":level===1?"기준가 도달":"기준가 아래";
+    if(live&&(doneHigh>=p5)&&level<2)live.classList.add("hit-p5");
     curEl.style.color=level===3?"#ffd60a":level===2?"#ff8a7d":level===1?"#ffb02e":rate<0?"#5b9dff":"";
    }
   });
