@@ -191,13 +191,6 @@ h2{font-size:20px;margin:22px 0 4px}
   <p class="sub">2026년 12월 21일 12시 점검 기준 · 네이버 실시간 12:04 KST 확인 · 참고 정보, 투자 권유 아님</p>
   <p class="sub" id="live-status" style="margin-top:-12px">실시간 시세 확인 중...</p>
   <div class="visits" id="visits">접속 통계 확인 중...</div>
-  <div class="stats">
-    <a class="stat" href="#sec-new"><b>8</b><span>추적 중인 종목</span><small>눌러서 바로 보기 ›</small></a>
-    <a class="stat" href="#sec-new" data-jump-status="up"><b class="red">5</b><span>기준가 +5% 도달</span><small>눌러서 바로 보기 ›</small></a>
-    <a class="stat" href="#sec-new" data-jump-status="warn"><b class="amber">2</b><span>계획선 근처 주의</span><small>눌러서 바로 보기 ›</small></a>
-    <a class="stat" href="#sec-ended"><b>5</b><span>종료된 종목</span><small>눌러서 바로 보기 ›</small></a>
-  </div>
-  <p class="color-legend">현재가 도달 표시 · <b style="color:#ffb02e">기준가 도달 주황</b> · <b style="color:#ff8a7d">+5% 도달 빨강</b> · <b style="color:#ffd60a">+10% 도달 금테</b> · 최고점이 닿으면 완료 표시가 남아요</p>
   <h2 id="sec-realtime-common">실시간 공통종목 · 후발주 순위</h2>
   <p class="h2sub">2026년 12월 21일 13:00 KST 확인 · 네이버 실시간 13:00:45 기준 · 평일 09:00~15:00 시간대별 체크 게시</p>
   <div class="rhow"><b>읽는 법</b> · <b>매수존</b>은 관심 구간, <b>1차·2차 매도</b>는 나눠서 수익 챙기는 자리, <b>최대 목표</b>는 무리하지 않는 상한이에요. 기준가는 12/18 종가예요.</div>
@@ -294,21 +287,139 @@ h2{font-size:20px;margin:22px 0 4px}
     </div>
   </div>
   <h2 id="sec-common">공통 테마 출현</h2>
-  <p class="h2sub">일자별 확인 기록 · 간결 표시</p>
+  <p class="h2sub">일자별 확인 기록 · 최신 날짜부터 표시</p>
   <div class="common">
-    <div class="common-row"><b>12/03 (목)</b><span class="ctheme">전선·전력</span><span class="cnames">LS ELECTRIC · 대한전선 · 가온전선</span></div>
-    <div class="common-row"><b>12/03 (목)</b><span class="ctheme">보안</span><span class="cnames">케이사인 · 아톤 · 엑스게이트 · 라닉스</span></div>
-    <div class="common-row"><b>12/07 (월)</b><span class="ctheme">보안</span><span class="cnames">지니언스 · 아톤 · 라온시큐어 · 케이사인 · 안랩</span></div>
-    <div class="common-row"><b>12/14 (월)</b><span class="ctheme">보안·바이오</span><span class="cnames">샌즈랩 · 파수AI · 안랩 · 에이비엘바이오 · 지니너스 · 클래시스</span></div>
-    <div class="common-row"><b>12/18 (금)</b><span class="ctheme">제약·바이오</span><span class="cnames">엠비디 · 아이엠비디엑스 · 지니너스 · 루닛 · 알테오젠</span></div>
-    <div class="common-row"><b>12/18 (금)</b><span class="ctheme">로봇</span><span class="cnames">현대모비스 · 라닉스</span></div>
-    <div class="common-row"><b>12/18 (금)</b><span class="ctheme">보안</span><span class="cnames">아톤 · 파수AI</span></div>
-    <div class="common-row"><b>12/18 (금)</b><span class="ctheme">전선·전력</span><span class="cnames">LS ELECTRIC · 대한전선 · 가온전선</span></div>
     <div class="common-row"><b>12/21 (월)</b><span class="ctheme">전선·전력</span><span class="cnames">LS ELECTRIC · 대한전선 · 가온전선</span></div>
     <div class="common-row"><b>12/21 (월)</b><span class="ctheme">바이오</span><span class="cnames">펩트론 · HLB · 에이비엘바이오</span></div>
     <div class="common-row"><b>12/21 (월)</b><span class="ctheme">로봇</span><span class="cnames">두산로보틱스 · 로보티즈</span></div>
+    <div class="common-row"><b>12/18 (금)</b><span class="ctheme">전선·전력</span><span class="cnames">LS ELECTRIC · 대한전선 · 가온전선</span></div>
+    <div class="common-row"><b>12/18 (금)</b><span class="ctheme">보안</span><span class="cnames">아톤 · 파수AI</span></div>
+    <div class="common-row"><b>12/18 (금)</b><span class="ctheme">로봇</span><span class="cnames">현대모비스 · 라닉스</span></div>
+    <div class="common-row"><b>12/18 (금)</b><span class="ctheme">제약·바이오</span><span class="cnames">엠비디 · 아이엠비디엑스 · 지니너스 · 루닛 · 알테오젠</span></div>
+    <div class="common-row"><b>12/14 (월)</b><span class="ctheme">보안·바이오</span><span class="cnames">샌즈랩 · 파수AI · 안랩 · 에이비엘바이오 · 지니너스 · 클래시스</span></div>
+    <div class="common-row"><b>12/07 (월)</b><span class="ctheme">보안</span><span class="cnames">지니언스 · 아톤 · 라온시큐어 · 케이사인 · 안랩</span></div>
+    <div class="common-row"><b>12/03 (목)</b><span class="ctheme">보안</span><span class="cnames">케이사인 · 아톤 · 엑스게이트 · 라닉스</span></div>
+    <div class="common-row"><b>12/03 (목)</b><span class="ctheme">전선·전력</span><span class="cnames">LS ELECTRIC · 대한전선 · 가온전선</span></div>
   </div>
   <p class="h2sub">참고 · 공통군 출현 뒤 실제로 +15%에 닿은 경우, 도달까지 중앙값 3거래일 · 도달 건의 53.6%가 3일 안에 나왔어요. 3일 안에 안 움직이면 관찰 우선순위를 낮춰요.</p>
+  <h2 id="sec-realtime-common">실시간 공통종목 · 후발주 순위</h2>
+  <p class="h2sub">2026년 12월 21일 13:00 KST 확인 · 네이버 실시간 13:00:45 기준 · 평일 09:00~15:00 시간대별 체크 게시</p>
+  <div class="rhow"><b>읽는 법</b> · <b>매수존</b>은 관심 구간, <b>1차·2차 매도</b>는 나눠서 수익 챙기는 자리, <b>최대 목표</b>는 무리하지 않는 상한이에요. 기준가는 12/18 종가예요.</div>
+  <div class="rcat" id="realtime-common">
+    <div class="rcat-head"><span class="rcat-badge">공통종목</span><b>전선·전력</b><span class="meta2">3종목 같이 출현</span></div>
+    <p class="rcat-why">전선·전력 관련주가 한꺼번에 떴어요. 테마가 준비 중이라는 신호로 보고, 매수존에 들어오는 종목부터 살펴봐요. <b>13:00 판정: 대한전선만 강하고 동시 강세 아님 · 매수 타이밍 없음.</b></p>
+    <div class="rcard">
+      <div class="rcard-top"><b>LS ELECTRIC</b><span>기준가 <b>155,400원</b></span></div>
+      <div class="rnow">13:00 확인 · 현재가 <b>155,100원 (+0.13%)</b> · 매수존 안 · 시가 위 소폭 회복</div>
+      <div class="rbuy"><span>매수존 · 이 구간에 들어오면 관심</span><b>152,292 ~ 156,954원</b></div>
+      <div class="rtargets">
+        <div><span>1차 매도 · 원래 수량 30%</span><b>+5% 달성 시 · 163,170원</b></div>
+        <div><span>2차 매도 · 남은 70%의 50%</span><b>+10%부터 고점 추적 · 고점 -2% 눌림 시 원래 수량 35% (최대 +25%) · 무장 기준 170,940원</b></div>
+        <div class="max"><span>최대 목표</span><b>174,048 ~ 178,710원</b></div>
+      </div>
+    </div>
+    <div class="rcard">
+      <div class="rcard-top"><b>대한전선</b><span>기준가 <b>20,600원</b></span></div>
+      <div class="rnow">13:00 확인 · 현재가 <b>21,000원 (+1.94%)</b> · 매수존 위 · 시가 위, 고가 근접</div>
+      <div class="rbuy"><span>매수존 · 이 구간에 들어오면 관심</span><b>20,188 ~ 20,806원</b></div>
+      <div class="rtargets">
+        <div><span>1차 매도 · 원래 수량 30%</span><b>+5% 달성 시 · 21,630원</b></div>
+        <div><span>2차 매도 · 남은 70%의 50%</span><b>+10%부터 고점 추적 · 고점 -2% 눌림 시 원래 수량 35% (최대 +25%) · 무장 기준 22,660원</b></div>
+        <div class="max"><span>최대 목표</span><b>23,072 ~ 23,690원</b></div>
+      </div>
+    </div>
+    <div class="rcard">
+      <div class="rcard-top"><b>가온전선</b><span>기준가 <b>236,500원</b></span></div>
+      <div class="rnow">13:00 확인 · 현재가 <b>236,500원 (-0.21%)</b> · 매수존 안 · 시가 아래, 시초가 회복 실패</div>
+      <div class="rbuy"><span>매수존 · 이 구간에 들어오면 관심</span><b>231,770 ~ 238,865원</b></div>
+      <div class="rtargets">
+        <div><span>1차 매도 · 원래 수량 30%</span><b>+5% 달성 시 · 248,325원</b></div>
+        <div><span>2차 매도 · 남은 70%의 50%</span><b>+10%부터 고점 추적 · 고점 -2% 눌림 시 원래 수량 35% (최대 +25%) · 무장 기준 260,150원</b></div>
+        <div class="max"><span>최대 목표</span><b>264,880 ~ 271,975원</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="rcat">
+    <div class="rcat-head"><span class="rcat-badge">공통종목</span><b>바이오</b><span class="meta2">3종목 같이 출현</span></div>
+    <p class="rcat-why">바이오 관련주도 같이 떴어요. 전선·전력과 함께 빠지지 않게 같이 추적해요. <b>13:00 판정: 종목별 엇갈려 공통 강세 확정 아님 · 매수 타이밍 없음.</b></p>
+    <div class="rcard">
+      <div class="rcard-top"><b>펩트론 <span class="badge target">+5% 도달</span></b><span>기준가 <b>88,200원</b></span></div>
+      <div class="rnow">13:00 확인 · 현재가 <b>92,900원 (+6.17%)</b> · +5% 목표선 92,610원 위 유지</div>
+      <div class="rbuy"><span>매수존 · 이 구간에 들어오면 관심</span><b>86,436 ~ 89,082원</b></div>
+      <div class="rtargets">
+        <div class="done-p5"><span>1차 매도 · 원래 수량 30%</span><b>+5% 달성 시 · 92,610원<em class="done-badge">완료</em></b></div>
+        <div><span>2차 매도 · 남은 70%의 50%</span><b>+10%부터 고점 추적 · 고점 -2% 눌림 시 원래 수량 35% (최대 +25%) · 무장 기준 97,020원</b></div>
+        <div class="max"><span>최대 목표</span><b>98,784 ~ 101,430원</b></div>
+      </div>
+    </div>
+    <div class="rcard">
+      <div class="rcard-top"><b>에이비엘바이오</b><span>기준가 <b>53,000원</b></span></div>
+      <div class="rnow">13:00 확인 · 현재가 <b>52,200원 (-0.76%)</b> · 매수존 안 유지</div>
+      <div class="rbuy"><span>매수존 · 이 구간에 들어오면 관심</span><b>51,940 ~ 53,530원</b></div>
+      <div class="rtargets">
+        <div><span>1차 매도 · 원래 수량 30%</span><b>+5% 달성 시 · 55,650원</b></div>
+        <div><span>2차 매도 · 남은 70%의 50%</span><b>+10%부터 고점 추적 · 고점 -2% 눌림 시 원래 수량 35% (최대 +25%) · 무장 기준 58,300원</b></div>
+        <div class="max"><span>최대 목표</span><b>59,360 ~ 60,950원</b></div>
+      </div>
+    </div>
+    <div class="rcard">
+      <div class="rcard-top"><b>HLB</b><span>기준가 <b>28,000원</b></span></div>
+      <div class="rnow">13:00 확인 · 현재가 <b>29,050원 (+5.25%)</b> · +5% 목표 29,400원 근접</div>
+      <div class="rbuy"><span>매수존 · 이 구간에 들어오면 관심</span><b>27,440 ~ 28,280원</b></div>
+      <div class="rtargets">
+        <div><span>1차 매도 · 원래 수량 30%</span><b>+5% 달성 시 · 29,400원</b></div>
+        <div><span>2차 매도 · 남은 70%의 50%</span><b>+10%부터 고점 추적 · 고점 -2% 눌림 시 원래 수량 35% (최대 +25%) · 무장 기준 30,800원</b></div>
+        <div class="max"><span>최대 목표</span><b>31,360 ~ 32,200원</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="rcat">
+    <div class="rcat-head"><span class="rcat-badge follow">후발주</span><b>로봇</b><span class="meta2">관찰 순위</span></div>
+    <p class="rcat-why">대장주가 먼저 간 뒤, 같은 테마에서 아직 덜 오른 종목을 미리 순위 매겨 둔 거예요. <b>13:00 판정: 1위 두산로보틱스 · 2위 로보티즈 · 이미 오른 뒤라 추격 금지.</b></p>
+    <div class="rcard">
+      <div class="rcard-top"><b>로보티즈 <span class="badge target">+5% 도달</span></b><span>기준가 <b>269,000원</b></span></div>
+      <div class="rnow">13:00 확인 · <b>2위</b> · 현재가 <b>273,500원 (+2.05%)</b> · +5% 장중 도달 후 되밀림 · 추격 금지</div>
+      <div class="rbuy"><span>매수존 · 이 구간에 들어오면 관심</span><b>263,620 ~ 271,690원</b></div>
+      <div class="rtargets">
+        <div class="done-p5"><span>1차 매도 · 원래 수량 30%</span><b>+5% 달성 시 · 282,450원<em class="done-badge">완료</em></b></div>
+        <div><span>2차 매도 · 남은 70%의 50%</span><b>+10%부터 고점 추적 · 고점 -2% 눌림 시 원래 수량 35% (최대 +25%) · 무장 기준 295,900원</b></div>
+        <div class="max"><span>최대 목표</span><b>301,280 ~ 309,350원</b></div>
+      </div>
+    </div>
+    <div class="rcard">
+      <div class="rcard-top"><b>두산로보틱스 <span class="badge target">+5% 도달</span></b><span>기준가 <b>56,200원</b></span></div>
+      <div class="rnow">13:00 확인 · <b>1위</b> · 현재가 <b>59,000원 (+5.17%)</b> · +5% 목표 장중 도달 · 추격 금지</div>
+      <div class="rbuy"><span>매수존 · 이 구간에 들어오면 관심</span><b>55,076 ~ 56,762원</b></div>
+      <div class="rtargets">
+        <div class="done-p5"><span>1차 매도 · 원래 수량 30%</span><b>+5% 달성 시 · 59,010원<em class="done-badge">완료</em></b></div>
+        <div><span>2차 매도 · 남은 70%의 50%</span><b>+10%부터 고점 추적 · 고점 -2% 눌림 시 원래 수량 35% (최대 +25%) · 무장 기준 61,820원</b></div>
+        <div class="max"><span>최대 목표</span><b>62,944 ~ 64,630원</b></div>
+      </div>
+    </div>
+  </div>
+  <h2 id="sec-common">공통 테마 출현</h2>
+  <p class="h2sub">일자별 확인 기록 · 최신 날짜부터 표시</p>
+  <div class="common">
+    <div class="common-row"><b>12/21 (월)</b><span class="ctheme">전선·전력</span><span class="cnames">LS ELECTRIC · 대한전선 · 가온전선</span></div>
+    <div class="common-row"><b>12/21 (월)</b><span class="ctheme">바이오</span><span class="cnames">펩트론 · HLB · 에이비엘바이오</span></div>
+    <div class="common-row"><b>12/21 (월)</b><span class="ctheme">로봇</span><span class="cnames">두산로보틱스 · 로보티즈</span></div>
+    <div class="common-row"><b>12/18 (금)</b><span class="ctheme">전선·전력</span><span class="cnames">LS ELECTRIC · 대한전선 · 가온전선</span></div>
+    <div class="common-row"><b>12/18 (금)</b><span class="ctheme">보안</span><span class="cnames">아톤 · 파수AI</span></div>
+    <div class="common-row"><b>12/18 (금)</b><span class="ctheme">로봇</span><span class="cnames">현대모비스 · 라닉스</span></div>
+    <div class="common-row"><b>12/18 (금)</b><span class="ctheme">제약·바이오</span><span class="cnames">엠비디 · 아이엠비디엑스 · 지니너스 · 루닛 · 알테오젠</span></div>
+    <div class="common-row"><b>12/14 (월)</b><span class="ctheme">보안·바이오</span><span class="cnames">샌즈랩 · 파수AI · 안랩 · 에이비엘바이오 · 지니너스 · 클래시스</span></div>
+    <div class="common-row"><b>12/07 (월)</b><span class="ctheme">보안</span><span class="cnames">지니언스 · 아톤 · 라온시큐어 · 케이사인 · 안랩</span></div>
+    <div class="common-row"><b>12/03 (목)</b><span class="ctheme">보안</span><span class="cnames">케이사인 · 아톤 · 엑스게이트 · 라닉스</span></div>
+    <div class="common-row"><b>12/03 (목)</b><span class="ctheme">전선·전력</span><span class="cnames">LS ELECTRIC · 대한전선 · 가온전선</span></div>
+  </div>
+  <p class="h2sub">참고 · 공통군 출현 뒤 실제로 +15%에 닿은 경우, 도달까지 중앙값 3거래일 · 도달 건의 53.6%가 3일 안에 나왔어요. 3일 안에 안 움직이면 관찰 우선순위를 낮춰요.</p>
+  <div class="stats">
+    <a class="stat" href="#sec-new"><b>8</b><span>추적 중인 종목</span><small>눌러서 바로 보기 ›</small></a>
+    <a class="stat" href="#sec-new" data-jump-status="up"><b class="red">5</b><span>기준가 +5% 도달</span><small>눌러서 바로 보기 ›</small></a>
+    <a class="stat" href="#sec-new" data-jump-status="warn"><b class="amber">2</b><span>계획선 근처 주의</span><small>눌러서 바로 보기 ›</small></a>
+    <a class="stat" href="#sec-ended"><b>5</b><span>종료된 종목</span><small>눌러서 바로 보기 ›</small></a>
+  </div>
+  <p class="color-legend">현재가 도달 표시 · <b style="color:#ffb02e">기준가 도달 주황</b> · <b style="color:#ff8a7d">+5% 도달 빨강</b> · <b style="color:#ffd60a">+10% 도달 금테</b> · 최고점이 닿으면 완료 표시가 남아요</p>
   <h2 id="sec-special">특별관리 5가지</h2>
   <p class="h2sub">12월 18일 종가 기준 관찰 후보 · 종목을 누르면 차트·관련기사</p>
   <div id="special"></div>
