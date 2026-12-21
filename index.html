@@ -168,7 +168,7 @@ h2{font-size:20px;margin:22px 0 4px}
 <body>
 <div id="gate">
   <h1>추천종목 현황</h1>
-  <p class="sub">마스터키를 입력하세요. 키는 한 기기에서만 사용할 수 있어요.</p>
+  <p class="sub">마스터키를 입력하세요. 기기 제한 없이 사용할 수 있어요.</p>
   <input id="key" type="text" placeholder="마스터키 입력" autocomplete="off">
   <button id="open">열기</button>
   <p id="msg"></p>
@@ -570,7 +570,6 @@ document.getElementById("dtabs").addEventListener("click",e=>{
 window.addEventListener("resize",()=>{if(detailCode)drawChart();});
 
 const ALLOWED=["3028baccbafc61748c37c0bb5b922ad878b4fd374b59d8185d04aef1e5b16f8f","600083e17cf9ed4864a046d3586d9d785f1867dcc8b4b5b3ca6067b1b9712a3b"];
-const REGISTRY="https://script.google.com/macros/s/AKfycbytHMFeTumfoOF4YJhkqnFdgbCO_02Cvf7gMl7r5gzS2z6JJFVlvbw6axgVaW8CBjet/exec";
 const msg=document.getElementById("msg");
 // 키 해시·기기 ID를 localStorage와 쿠키 양쪽에 저장한다.
 // 삼성 인터넷이 한쪽 저장공간을 지우거나 홈화면 바로가기와 탭의 저장공간이 갈려도 다른 쪽에서 복구된다.
@@ -619,10 +618,6 @@ function deviceId(){
 async function sha256(text){
  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
-}
-async function registry(action,hash){
- const res=await fetch(REGISTRY,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:action,key_hash:hash,device:deviceId()})});
- return await res.json();
 }
 const PRICE_API="https://stock-prices.rrion39.workers.dev/prices";
 async function refreshLivePrices(){
@@ -687,37 +682,20 @@ function unlock(){
  recordVisit();
  setInterval(refreshLivePrices,5000);
 }
-let verifyRetried=false;
-async function tryOpen(hash,action){
+function tryOpen(hash){
  if(!ALLOWED.includes(hash)){storeRemove("stock_key_hash");msg.textContent="키가 맞지 않아요. 관리자에게 문의하세요.";return;}
- msg.textContent="확인 중이에요...";
- try{
-  const res=await registry(action,hash);
-  if(res&&res.ok){storeSet("stock_key_hash",hash);storeSet("stock_device_id",deviceId());unlock();return;}
-  // 확정 거절(blocked/moved)일 때만 저장된 키를 지운다. 그 외 응답은 일시 실패로 보고 키를 유지한다.
-  if(res&&res.reason==="blocked"){storeRemove("stock_key_hash");msg.textContent="이 키는 관리자가 차단했어요. 관리자에게 문의하세요.";}
-  else if(res&&res.reason==="moved"){storeRemove("stock_key_hash");msg.textContent="이 키는 다른 기기에서 사용 중이에요. 한 기기에서만 볼 수 있어요. 이 기기에서 쓰려면 키를 다시 입력하세요.";}
-  else msg.textContent="키 확인이 잠시 안 됐어요. 저장된 키는 그대로 두었으니 새로고침해 주세요.";
- }catch(e){
-  // 네트워크 오류로는 저장된 키를 지우지 않는다. 자동 확인이면 한 번만 다시 시도한다.
-  if(action==="verify"&&!verifyRetried){
-   verifyRetried=true;
-   msg.textContent="등록부 연결을 다시 시도하고 있어요...";
-   setTimeout(()=>tryOpen(hash,action),3000);
-   return;
-  }
-  msg.textContent="등록부 연결에 실패했어요. 저장된 키는 그대로 두었으니 인터넷을 확인하고 새로고침해 주세요.";
- }
+ storeSet("stock_key_hash",hash);
+ unlock();
 }
 document.getElementById("open").addEventListener("click",async()=>{
  const raw=document.getElementById("key").value.trim().toUpperCase().replace(/[-\s]/g,"");
  if(!raw){msg.textContent="키를 입력하세요.";return;}
- tryOpen(await sha256(raw),"check");
+ tryOpen(await sha256(raw));
 });
 document.getElementById("key").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("open").click();});
 const saved=storeGet("stock_key_hash");
 deviceId();
-if(saved)tryOpen(saved,"verify");
+if(saved)tryOpen(saved);
 </script>
 <button id="topBtn" type="button" aria-label="맨 위로 가기" title="맨 위로">↑</button>
 <script>
