@@ -303,12 +303,12 @@ h2{font-size:20px;margin:22px 0 4px}
     </div>
   </div>
   <div class="stats">
-    <a class="stat" href="#sec-new"><b>11</b><span>추적 중인 종목</span><small>눌러서 바로 보기 ›</small></a>
+    <a class="stat" href="#sec-new"><b>10</b><span>추적 중인 종목</span><small>눌러서 바로 보기 ›</small></a>
     <a class="stat" href="#sec-new" data-jump-status="up"><b class="red">5</b><span>기준가 +5% 도달</span><small>눌러서 바로 보기 ›</small></a>
     <a class="stat" href="#sec-new" data-jump-status="warn"><b class="amber">2</b><span>계획선 근처 주의</span><small>눌러서 바로 보기 ›</small></a>
-    <a class="stat" href="#sec-ended"><b>5</b><span>종료된 종목</span><small>눌러서 바로 보기 ›</small></a>
+    <a class="stat" href="#sec-ended"><b>8</b><span>종료된 종목</span><small>눌러서 바로 보기 ›</small></a>
   </div>
-  <p class="h2sub">오늘 우선순위(15시, +10% 목표 근접 순): SK하이닉스 · ISC · 삼성전기 · 오이솔루션 · LG이노텍 · 한싹 · GST · 제룡전기 · SGA솔루션즈 · 삼성SDI · 코스맥스(주의)</p>
+  <p class="h2sub">오늘 우선순위(12/21 종가 기준, +10% 목표 근접 순): SK하이닉스 · ISC · 삼성전기 · 오이솔루션 · LG이노텍 · 한싹 · GST · 제룡전기 · SGA솔루션즈 · 삼성SDI</p>
   <p class="color-legend">현재가 도달 표시 · <b style="color:#ffb02e">기준가 도달 주황</b> · <b style="color:#ff8a7d">+5% 도달 빨강</b> · <b style="color:#ffd60a">+10% 도달 금테</b> · 최고점이 닿으면 완료 표시가 남아요</p>
   <h2 id="sec-special">특별관리 5가지</h2>
   <p class="h2sub">12월 18일 종가 기준 관찰 후보 · 종목을 누르면 차트·관련기사</p>
@@ -326,6 +326,7 @@ h2{font-size:20px;margin:22px 0 4px}
   <p class="h2sub">진행 중이거나 목표에 닿은 이전 추천 종목</p>
   <div id="track"></div>
   <h2 id="sec-ended">종료된 종목</h2>
+  <p class="h2sub">+10% 도달 2종목 · 손절 4종목 · 최대목표 +15% 도달 2종목</p>
   <div id="ended"></div>
   <p class="foot">각 종목은 추천일부터 한 달만 추적해요. 이 페이지는 개인 의견 기록이며 투자 권유가 아니에요. 다만 100%는 없으니 각자 판단하세요.</p>
 </div>
@@ -355,23 +356,28 @@ const PICKS=[
  {name:"삼성전기",code:"009150",date:"12월 17일",end:"2027.01.17",base:954000,high:1019000,highDate:"12월 18일",p5:1001700,p10:1049400,status:"up",label:"+5% 도달",note:"12월 18일 +5% 도달, 후속글 게시 완료. 12월 21일 15시 현재 997,000원, 고가 1,004,000원. 다음 목표는 +10% 구간."},
  {name:"GST",code:"083450",date:"12월 17일",end:"2027.01.17",base:46450,high:47500,highDate:"12월 17일",p5:48773,p10:51095,status:"warn",label:"주의",note:"12월 21일 15시 현재 46,700원으로 계획선 위 유지, 저가 45,450원. 추적 유지."},
  {name:"SK하이닉스",code:"000660",date:"12월 14일",end:"2027.01.14",base:1165000,high:1267000,highDate:"12월 18일",p5:1223250,p10:1281500,status:"up",label:"+5% 도달",note:"+5% 도달, 후속글 게시 완료. 12월 21일 15시 현재 1,249,000원, 고가 1,260,000원. 다음 목표는 +10% 구간."},
- {name:"코스맥스",code:"192820",date:"12월 15일",end:"2027.01.15",base:349000,high:368000,highDate:"12월 16일",p5:366450,p10:383900,status:"warn",label:"+5% 도달 · 주의",note:"+5% 도달 후 12월 21일 장중 계획선 아래 이탈, 15시 현재 343,500원·저가 339,000원. 종료 확정은 종가 기준, 추적 유지."},
  {name:"삼성SDI",code:"006400",date:"12월 15일",end:"2027.01.15",base:484500,high:490000,highDate:"12월 17일",p5:508725,p10:532950,status:"ing",label:"진행 중",note:"아직 +5% 구간 전. 12월 21일 15시 현재 469,000원, 고가 483,000원. 추적 중."},
  {name:"오이솔루션",code:"138080",date:"12월 16일",end:"2027.01.16",base:26850,high:28300,highDate:"12월 18일",p5:28193,p10:29540,status:"up",label:"+5% 도달",note:"12월 18일 +5% 도달, 후속글 게시 완료. 12월 21일 15시 현재 27,600원, 고가 28,750원. 다음 목표는 +10% 구간."},
  {name:"LG이노텍",code:"011070",date:"12월 10일",end:"2027.01.10",base:331500,high:348750,highDate:"12월 21일",p5:348075,p10:364650,status:"up",label:"+5% 도달",note:"12월 21일 +5% 도달, 후속글 게시 완료. 15시 현재 340,500원. 다음 목표는 +10% 구간."}
 ];
 const ENDED=[
+ {group:"+10% 도달 종료 · 2종목"},
  {name:"쏠리드",code:"050890",date:"12월 16일",base:10220,high:11250,highDate:"12월 21일",p5:10731,p10:11240,label:"+10% 종료",note:"12월 21일 장중 고가 11,250원으로 +10% 도달, 추적 종료. 종료 후속글 게시 완료."},
- {name:"대한광통신",code:"010170",date:"12월 16일",base:15660,high:15590,highDate:"12월 17일",p5:16443,p10:17230,label:"손절 종료",note:"12월 18일 종가 14,800원으로 계획선 아래 마감, 추적 종료."},
  {name:"삼성전기 (12/14 추천분)",code:"009150",date:"12월 14일",base:895000,high:1019000,highDate:"12월 18일",p5:939750,p10:984500,label:"+10% 종료",note:"+10% 도달로 추적 종료."},
+ {group:"손절 종료 · 4종목"},
+ {name:"코스맥스",code:"192820",date:"12월 15일",base:349000,high:368000,highDate:"12월 16일",p5:366450,p10:383900,label:"손절 종료",note:"+5% 도달 후 12월 21일 종가 344,500원으로 계획선 아래 마감, 추적 종료."},
+ {name:"대한광통신",code:"010170",date:"12월 16일",base:15660,high:15590,highDate:"12월 17일",p5:16443,p10:17230,label:"손절 종료",note:"12월 18일 종가 14,800원으로 계획선 아래 마감, 추적 종료."},
  {name:"유한양행",code:"000100",date:"12월 15일",base:80700,high:80800,highDate:"12월 15일",p5:84735,p10:88770,label:"손절 종료",note:"손절로 추적 종료."},
- {name:"현대글로비스",code:"086280",date:"12월 10일",base:null,p5:null,p10:null,label:"손절 종료",note:"손절로 추적 종료."}
+ {name:"현대글로비스",code:"086280",date:"12월 10일",base:null,p5:null,p10:null,label:"손절 종료",note:"손절로 추적 종료."},
+ {group:"최대목표 +15% 도달 종료 · 2종목 (매수 실패형)"},
+ {name:"아톤",code:"158430",date:"12월 18일",base:8020,high:9350,highDate:"12월 21일",p5:8421,p10:8822,label:"최대 +15% 종료",note:"12월 21일 장중 고가 9,350원으로 최대목표 +15% 도달, 타겟 종료. 진입 분류: 갭상승으로 인한 매수 실패."},
+ {name:"신풍",code:"002870",date:"12월 18일",base:979,high:1220,highDate:"12월 21일",p5:1028,p10:1077,label:"최대 +15% 종료",note:"12월 21일 장중 고가 1,220원으로 최대목표 +15% 도달, 타겟 종료. 진입 분류: 매수가 미터치 상승."}
 ];
 const SPECIAL=[
  {tech:"매물대 두드림",items:[]},
  {tech:"눌림 상승 돌파",items:[
   {name:"엑스페릭스",theme:"생체인식·AI 보안",desc:"지문 신원확인 솔루션 기업. 양자내성암호 적용 추진으로 보안 테마 관찰. 12/21 고가 2,075원 +5% 도달, 15시 현재 2,060원 · 매수가 터치 후 상승.",code:"317770",high:2075,current:2060,stage:"+5% 도달",entry:"매수가 터치 후 상승",targetNote:"12월 21일 장중 고가 2,075원으로 +5% 도달, 15시 현재 2,060원. 현재가도 +5%선 위 유지. 다음 목표는 +10% 구간.",price:1940,rate:7.36,value:4.23},
-  {name:"신풍",theme:"제지·포장재",desc:"판지·백판지 유통 기업. 거래대금이 작아 변동성 주의. 12/21 고가 1,220원 최대목표 도달, 15시 현재 1,173원 · 매수가 미터치 상승.",code:"002870",high:1220,current:1173,stage:"최대 +15% 도달",entry:"매수가 미터치 상승",targetNote:"12월 21일 장중 고가 1,220원으로 최대 +15% 도달, 15시 현재 1,173원으로 최대목표선 아래 되밀림.",price:979,rate:4.37,value:0.62},
+  {name:"신풍",theme:"제지·포장재",desc:"판지·백판지 유통 기업. 거래대금이 작아 변동성 주의. 12/21 고가 1,220원 최대목표 도달, 15시 현재 1,173원 · 매수가 미터치 상승.",code:"002870",high:1220,current:1173,stage:"최대 +15% 도달 · 종료",entry:"매수가 미터치 상승",targetNote:"12월 21일 장중 고가 1,220원으로 최대 +15% 도달, 15시 현재 1,173원으로 최대목표선 아래 되밀림.",price:979,rate:4.37,value:0.62},
   {name:"셀비온",theme:"바이오·방사성의약품",desc:"방사성 의약품 기반 항암 치료제 개발 기업. 12/21 고가 14,440원 +5% 도달, 15시 현재 14,030원 · 갭상승으로 인한 매수 실패.",code:"308430",high:14440,current:14030,stage:"+5% 도달",entry:"갭상승으로 인한 매수 실패",targetNote:"12월 21일 장중 고가 14,440원으로 +5% 도달, 15시 현재 14,030원으로 +5%선 아래 되밀림. 다음 목표는 +10% 구간.",price:13440,rate:5.66,value:4.52}
  ]},
  {tech:"눌림 오칠존",items:[
@@ -388,7 +394,7 @@ const SPECIAL=[
   {name:"LG이노텍",theme:"로봇·자율주행·피지컬 AI",desc:"카메라모듈·전장 부품 기업. 로봇 테마 후발 관찰.",code:"011070",price:321000,rate:-1.68,value:571.42},
   {name:"로보티즈",theme:"로봇·자율주행·피지컬 AI",desc:"로봇 액추에이터 기업. 로봇 테마 후발 관찰. 12/21 고가 283,000원 +5% 도달, 15시 현재 272,000원 · 매수가 미터치 상승.",code:"108490",high:283000,current:272000,stage:"+5% 도달",entry:"매수가 미터치 상승",targetNote:"12월 21일 장중 고가 283,000원으로 +5% 도달, 15시 현재 272,000원으로 +5%선 아래 되밀림. 다음 목표는 +10% 구간.",price:269000,rate:-1.65,value:1004.30},
   {name:"두산로보틱스",theme:"로봇·자율주행·피지컬 AI",desc:"협동로봇 기업. 로봇 테마 후발 관찰. 12/21 고가 59,300원 +5% 도달, 15시 현재 58,100원 · 매수가 미터치 상승.",code:"454910",high:59300,current:58100,stage:"+5% 도달",entry:"매수가 미터치 상승",targetNote:"12월 21일 장중 고가 59,300원으로 +5% 도달, 15시 현재 58,100원으로 +5%선 아래 되밀림. 다음 목표는 +10% 구간.",price:56200,rate:-1.06,value:264.53},
-  {name:"아톤",theme:"보안",desc:"금융·공공 보안 솔루션 기업. 보안 테마 후발 관찰. 12/21 고가 9,350원 최대목표 도달, 15시 현재 8,620원 · 갭상승으로 인한 매수 실패.",code:"158430",high:9350,current:8620,stage:"최대 +15% 도달",entry:"갭상승으로 인한 매수 실패",targetNote:"12월 21일 장중 고가 9,350원으로 최대 +15% 도달, 15시 현재 8,620원으로 최대목표선 아래 되밀림.",price:8020,rate:3.75,value:684.58},
+  {name:"아톤",theme:"보안",desc:"금융·공공 보안 솔루션 기업. 보안 테마 후발 관찰. 12/21 고가 9,350원 최대목표 도달, 15시 현재 8,620원 · 갭상승으로 인한 매수 실패.",code:"158430",high:9350,current:8620,stage:"최대 +15% 도달 · 종료",entry:"갭상승으로 인한 매수 실패",targetNote:"12월 21일 장중 고가 9,350원으로 최대 +15% 도달, 15시 현재 8,620원으로 최대목표선 아래 되밀림.",price:8020,rate:3.75,value:684.58},
   {name:"케이사인",theme:"보안",desc:"암호·인증 보안 솔루션 기업. 보안 테마 후발 관찰. 12/21 고가 13,080원 +5% 도달 후 장중 손절선 이탈, 15시 현재 11,570원 · 매수가 터치 후 상승.",code:"192250",high:13080,current:11570,stage:"+5% 도달 · 손절선 장중 이탈",entry:"매수가 터치 후 상승",targetNote:"12월 21일 장중 고가 13,080원으로 +5% 도달 후 저가 11,470원으로 손절선 장중 이탈, 15시 현재 11,570원. 종료 확정은 종가 기준.",price:12400,rate:1.81,value:61.66}
  ]},
  {tech:"상한가→7할존",items:[]}
@@ -464,7 +470,7 @@ function card(p,showLive){
 }
 document.getElementById("new").innerHTML=PICKS.filter(p=>p.isNew).map(p=>card(p,true)).join("");
 document.getElementById("track").innerHTML=PICKS.filter(p=>!p.isNew).map(p=>card(p,true)).join("");
-document.getElementById("ended").innerHTML=ENDED.map(p=>card(p,false)).join("");
+document.getElementById("ended").innerHTML=ENDED.map(p=>p.group?'<h3 style="margin:18px 0 8px">'+p.group+'</h3>':card(p,false)).join("");
 document.querySelectorAll("[data-jump-status]").forEach(a=>a.addEventListener("click",e=>{
  const cards=[...document.querySelectorAll('.card[data-status="'+a.dataset.jumpStatus+'"]')];
  if(!cards.length)return;
