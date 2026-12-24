@@ -176,6 +176,27 @@ h2{font-size:20px;margin:22px 0 4px}
 .prices .done-max .done-badge{display:inline-block;background:#ffd60a;color:#111}
 .rhow{background:#12151d;border:1px dashed #333b4f;border-radius:12px;padding:11px 12px;color:#c6ccd8;font-size:13.5px;line-height:1.6;margin-bottom:12px}
 .rhow b{color:#ffb02e}
+
+/* clean redesign 2026-12-24 */
+body{padding:16px 14px 48px;background:#0b0e14}
+.wrap{max-width:560px}
+h1{font-size:24px;letter-spacing:-.02em}
+.hero{background:linear-gradient(145deg,#1c2230,#141922);border:1px solid #2b3346;border-radius:20px;padding:18px;margin:14px 0 12px}
+.hero .big{display:flex;gap:12px}
+.hero .big div{flex:1;background:rgba(255,255,255,.04);border-radius:14px;padding:14px;text-align:center}
+.hero .big b{font-size:34px;display:block}
+.hero .big span{color:#9aa3b2;font-size:13px}
+.hero .themes{margin-top:14px;font-size:14px;color:#c6ccd8;line-height:1.6}
+.hero .themes b{color:#ffb02e}
+.chip{display:inline-block;background:rgba(255,176,46,.15);color:#ffb02e;border-radius:999px;padding:3px 10px;margin:2px 2px;font-size:13px;font-weight:700}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.nav a{flex:none;color:#c6ccd8;text-decoration:none;background:#1a1e27;border:1px solid #2b3346;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
+h2{font-size:19px;margin:26px 0 4px;display:flex;justify-content:space-between;align-items:center}
+.fold-btn{background:#262c3a;color:#ffb02e;border:0;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;cursor:pointer}
+.fold-body.hidden{display:none}
+.card,.rcard,.srow{border-radius:18px}
+.stats{grid-template-columns:1fr 1fr}
+.visits{margin:0 0 4px}
 </style>
 </head>
 <body>
@@ -191,7 +212,12 @@ h2{font-size:20px;margin:22px 0 4px}
   <p class="sub">2026년 12월 24일 13:00 KST 점검 · 참고 정보, 투자 권유 아님</p>
   <p class="sub" id="live-status" style="margin-top:-12px">실시간 시세 확인 중...</p>
   <div class="visits" id="visits">접속 통계 확인 중...</div>
-  <h2 id="sec-realtime-common">실시간 공통종목 · 후발주 순위</h2>
+  <div class="hero">
+  <div class="big"><div><b>1</b><span>활성 추천</span></div><div><b>4</b><span>빈자리</span></div><div><b class="red">6</b><span>+5% 도달</span></div></div>
+  <p class="themes"><b>오늘 테마</b> <span class="chip">전선·전력</span><span class="chip">바이오</span><span class="chip">로봇</span><br>오늘 우선순위는 제룡전기예요. 국면이 약해 신규 추천은 보류 중이에요.</p>
+</div>
+<nav class="nav"><a href="#sec-realtime-common">공통종목</a><a href="#sec-special">특별관리</a><a href="#sec-follower-contraction">후발 후보</a><a href="#sec-new">신규 추천</a><a href="#sec-track">추적현황</a><a href="#sec-ended">종료</a></nav>
+<h2 id="sec-realtime-common">실시간 공통종목 · 후발주 순위</h2>
   <p class="h2sub">2026년 12월 24일 15:00 KST 시간대별 확인 · 15:27 기준(지연 실행) · 평일 09:00~15:00 시간대별 체크 게시</p>
   <h2 id="sec-common">공통 테마 출현</h2>
   <p class="h2sub">일자별 확인 기록 · 최신 날짜부터 표시</p>
@@ -400,9 +426,9 @@ h2{font-size:20px;margin:22px 0 4px}
   </div>
   <div class="tech" id="sec-observe">
     <h3>실증 관찰 <span class="cnt none-cnt">관찰용</span></h3>
-    <p class="note" style="margin-top:0"><b>사팔+늦은분할 실증</b> · 가상 실증 중 (2026-12-21~2027-02-20)</p>
+    <p class="note" style="margin-top:0"><b>실증 관찰</b> · 가상 실증 중</p>
     <p class="none" style="margin-top:8px">해당 종목 없음 · 신호 나오면 표시</p>
-    <p class="meta">백테스트 승률 39.04% · 손익비 1.383 · 기대값 -0.439% · PF 0.886 — 기준 미달이라 관찰용이며 실매매 채택이 아님</p>
+    <p class="meta">관찰용이며 실매매 채택이 아니에요</p>
   </div>
   <h2 id="sec-new">신규 추천종목</h2>
   <p class="h2sub">가장 최근 추천일 · 2026년 12월 21일 · 3종목</p>
@@ -836,6 +862,34 @@ if(saved)tryOpen(saved);
  window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
  btn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
  update();
+})();
+</script>
+
+<script>
+// clean redesign: fold long sections, keep first screen summary only
+(function(){
+  var foldIds=['sec-common','sec-special','sec-follower-contraction','sec-track','sec-ended'];
+  foldIds.forEach(function(id){
+    var h=document.getElementById(id); if(!h) return;
+    var body=document.createElement('div'); body.className='fold-body hidden';
+    var n=h.nextSibling;
+    while(n && !(n.nodeType===1 && n.tagName==='H2')){ var nx=n.nextSibling; body.appendChild(n); n=nx; }
+    h.parentNode.insertBefore(body,h.nextSibling);
+    var btn=document.createElement('button'); btn.className='fold-btn'; btn.textContent='펼치기 ▾';
+    btn.onclick=function(){ var hid=body.classList.toggle('hidden'); btn.textContent=hid?'펼치기 ▾':'접기 ▴'; };
+    h.appendChild(btn);
+  });
+  // nav click opens folded section
+  document.querySelectorAll('.nav a').forEach(function(a){
+    a.addEventListener('click',function(){
+      var t=document.querySelector(a.getAttribute('href')); if(!t) return;
+      var b=t.nextElementSibling;
+      if(b && b.classList.contains('fold-body') && b.classList.contains('hidden')){
+        b.classList.remove('hidden');
+        var btn=t.querySelector('.fold-btn'); if(btn) btn.textContent='접기 ▴';
+      }
+    });
+  });
 })();
 </script>
 </body>
